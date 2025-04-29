@@ -1,0 +1,22 @@
+# Ignora pastas de compilação
+bin/
+out/
+*.class
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Configurações do VS Code, exceto os necessários
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+
+# Arquivos temporários do Scene Builder
+*.goutputstream-*
+
+# Arquivos temporários do MySQL
+*.sql~
