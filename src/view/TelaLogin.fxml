@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaLogin">
+  <children>
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#1f93ff00" height="273.0" layoutX="200.0" layoutY="45.0" stroke="BLACK" strokeType="INSIDE" width="256.0" />
+            <Label alignment="CENTER" layoutX="299.0" layoutY="57.0" prefHeight="26.0" prefWidth="58.0" text="Login">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+            <Label layoutX="244.0" layoutY="95.0" prefHeight="26.0" prefWidth="78.0" text="Usuário:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="244.0" layoutY="162.0" prefHeight="26.0" prefWidth="78.0" text="Senha:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="campoUsuario" layoutX="246.0" layoutY="129.0" prefHeight="25.0" prefWidth="164.0" />
+            <PasswordField fx:id="campoSenha" layoutX="246.0" layoutY="188.0" prefHeight="25.0" prefWidth="164.0" />
+            <Button fx:id="botaoLogar" layoutX="246.0" layoutY="228.0" mnemonicParsing="false" onAction="#logar" prefHeight="25.0" prefWidth="58.0" style="-fx-background-color: black;" text="Entrar" textFill="WHITE" />
+            <Button fx:id="botaoCadastrar" layoutX="320.0" layoutY="228.0" mnemonicParsing="false" onAction="#cadastrar" prefHeight="25.0" prefWidth="87.0" style="-fx-background-color: black;" text="Cadastrar-se" textFill="WHITE" />
+         </children>
+    </AnchorPane>
+  </children>
+</VBox>

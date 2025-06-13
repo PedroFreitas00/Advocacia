@@ -3,11 +3,17 @@ package controller;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import DAO.ClienteDAO;
 import DAO.ConexaoBD;
+import DAO.UsuarioDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import model.Cliente;
+import model.Usuario;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -43,83 +49,87 @@ public class TelaCadastroCliente {
 
     @FXML
     void cadastrarCliente(ActionEvent event) {
-        String usuario = campoNomeUsuario.getText();
-        String nome_usuario = campoNomeCliente.getText();
+        String nome = campoNomeCliente.getText();
         String idadeTexto = campoIdade.getText();
         String endereco = campoEndereco.getText();
         String telefone = campoTelefone.getText();
+        String nomeUsuario = campoNomeUsuario.getText();
         String senha = campoSenha.getText();
+        
+        
 
-        if (usuario.isEmpty() || nome_usuario.isEmpty() || idadeTexto.isEmpty() ||
-        endereco.isEmpty() || telefone.isEmpty() || senha.isEmpty()) {
+        if (nomeUsuario.isEmpty() || nome.isEmpty() || idadeTexto.isEmpty() ||
+                endereco.isEmpty() || telefone.isEmpty() || senha.isEmpty()) {
 
-        Alert alert = new Alert(AlertType.WARNING);
-        alert.setTitle("Campos obrigatórios");
-        alert.setHeaderText(null);
-        alert.setContentText("Por favor, preencha todos os campos.");
-        alert.showAndWait();
-
-        return;
-
+            Alert alert = new Alert(AlertType.WARNING);
+            alert.setTitle("Campos obrigatórios");
+            alert.setHeaderText(null);
+            alert.setContentText("Por favor, preencha todos os campos.");
+            alert.showAndWait();
+            return;
         }
 
+        int idade;
         try {
-            int idade = Integer.parseInt(idadeTexto);
+            idade = Integer.parseInt(idadeTexto);
+            if (idade <= 0) {
+                showAlert(AlertType.WARNING, "Idade Inválida", "A idade deve ser um número positivo.");
+                return;
+            }
+            if (idade < 18) {
+                showAlert(AlertType.WARNING, "Menor de Idade", "Você deve ter mais de 18 anos");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            showAlert(AlertType.WARNING, "Idade Inválida", "Por favor, insira um número válido para a idade.");
+            return;
+        }
 
-            Connection conn = ConexaoBD.conectar();
+        Connection conn = null;
 
-            //Tabela de usuarios 
-            String sqlUsuario = "Insert Into usuarios (nome_usuario, senha, tipo) VALUES (?, ?, 'cliente')";
-            PreparedStatement stmtUsuario = conn.prepareStatement(sqlUsuario, PreparedStatement.RETURN_GENERATED_KEYS);
+        try {
 
-            stmtUsuario.setString(1, usuario);
-            stmtUsuario.setString(2, senha);
-            stmtUsuario.executeUpdate();
+            conn = ConexaoBD.conectar();
 
-            ResultSet generatedKeys = stmtUsuario.getGeneratedKeys();
-            int usuarioId = -1;
-            if(generatedKeys.next()){
-                usuarioId = generatedKeys.getInt(1);
+            if(conn == null){
+                showAlert(AlertType.ERROR, "Erro de conexao", "Não foi possível conectar ao banco de dados.");
+                return;
             }
 
-            //tabela de clientes
-            String sqlCliente = "INSERT INTO clientes (id, nome, endereco, idade, telefone) VALUES (?, ?, ?, ?, ?)";
+            UsuarioDAO usuarioDAO = new UsuarioDAO(conn);
+            ClienteDAO clienteDAO = new ClienteDAO(conn);
 
-            PreparedStatement stmtCliente = conn.prepareStatement(sqlCliente);
-            stmtCliente.setInt(1, usuarioId);
-            stmtCliente.setString(2, nome_usuario);
-            stmtCliente.setString(3, endereco);
-            stmtCliente.setString(4, idadeTexto);
-            stmtCliente.setString(5, telefone);
-            stmtCliente.executeUpdate();
+            Usuario novoUsuario = new Usuario(idade, nome, endereco, telefone, idade, nomeUsuario, senha, "cliente");
 
-            campoEndereco.clear();
-            campoIdade.clear();
-            campoTelefone.clear();
-            campoNomeCliente.clear();
-            campoNomeUsuario.clear();
-            campoSenha.clear();
+            int usuarioId = usuarioDAO.inserirUsuario(novoUsuario);
 
-            Alert sucesso = new Alert(AlertType.INFORMATION);
-            sucesso.setTitle("Cadastro realizado");
-            sucesso.setHeaderText(null);
-            sucesso.setContentText("Cliente cadastrado com sucesso!");
-            sucesso.showAndWait();
+            if(usuarioId != -1){
+                Cliente novoCliente = new Cliente(usuarioId);
+                boolean clienteInserido = clienteDAO.inserirCliente(novoCliente);
+            
+                if(clienteInserido){
+                    showAlert(AlertType.INFORMATION, "Sucesso", "Cadastro realizado com sucesso!");
+                    limparCadastro(event);
+                }else{
+                    showAlert(AlertType.ERROR, "Erro no Cadastro", "Falha no cadastro");
+                }
+            }else{
+                showAlert(AlertType.ERROR, "Erro no Cadastro", "Falha no cadastro, usuario já existe");
+            }
 
-            stmtUsuario.close();
-            stmtCliente.close();
-            conn.close();
-
-            System.out.println("Cliente cadastrado com sucesso!");
-
-        } catch (Exception e) {
+        } catch (SQLException e) {
+            System.err.println("Erro de banco de dados ao cadastrar cliente: " + e.getMessage());
             e.printStackTrace();
-            System.out.println("Erro ao cadastrar cliente");
+            showAlert(AlertType.ERROR, "Erro de Banco de Dados", "Ocorreu um erro ao cadastrar. Tente novamente.");
+        }catch(Exception e){
+            System.err.println("Erro inesperado ao cadastrar cliente: " + e.getMessage());
+            e.printStackTrace();
+            showAlert(AlertType.ERROR, "Erro Inesperado", "Ocorreu um erro inesperado");
         }
     }
 
     @FXML
-    void limparCadastro(ActionEvent event){
+    void limparCadastro(ActionEvent event) {
         campoNomeUsuario.clear();
         campoNomeCliente.clear();
         campoIdade.clear();
@@ -140,4 +150,11 @@ public class TelaCadastroCliente {
         }
     }
 
+    private void showAlert(AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }

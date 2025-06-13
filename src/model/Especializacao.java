@@ -1,7 +1,9 @@
 package model;
 
-public enum Especializacao{
+public enum Especializacao {
     direitoCriminal,
     direitoCivil,
-    direitoDoTrabalho
+    direitoDoTrabalho,
+    direitoPrevidenciario,
+    DireitoDoConsumidor
 }
