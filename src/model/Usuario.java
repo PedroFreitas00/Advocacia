@@ -13,9 +13,19 @@ public class Usuario {
     public Usuario(int id, String nome, String endereco, String telefone, int idade, String nomeUsuario, String senha, String tipo){
         this.id = id;
         this.nome = nome;
+        this.endereco = endereco;
+        this.telefone = telefone;
         this.idade = idade;
+        this.nomeUsuario = nomeUsuario;
+        this.senha = senha;
+        this.tipo = tipo;
+    }
+    
+    public Usuario(String nome, String telefone, String endereco, int idade, String nomeUsuario, String senha, String tipo){
+        this.nome = nome;
         this.telefone = telefone;
         this.endereco = endereco;
+        this.idade = idade;
         this.nomeUsuario = nomeUsuario;
         this.senha = senha;
         this.tipo = tipo;

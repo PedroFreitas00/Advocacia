@@ -1,19 +1,24 @@
 package controller;
 
-import java.lang.classfile.instruction.SwitchCase;
+import java.sql.Connection;
 import java.sql.SQLException;
 
+import DAO.AdvogadoDAO;
+import DAO.ConexaoBD;
+import DAO.UsuarioDAO;
+import Util.MensagemUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import model.Advogado;
 
-import model.Especializacao;
+import model.Usuario;
+import model.Enums.Especializacao;
 
 public class TelaCadastroAdvogado {
 
@@ -47,16 +52,16 @@ public class TelaCadastroAdvogado {
     @FXML
     private Button limparCadastro;
 
-    public void initialize() throws SQLException {
+    public void initialize() {
         ObservableList<String> especializacoesFormatadas = FXCollections.observableArrayList();
 
         for (Especializacao esp : Especializacao.values()) {
             String nomeFormatado = formatarExibicaoEspecializacao(esp.name());
-            especializacoesFormatadas.addAll(nomeFormatado);
+            especializacoesFormatadas.add(nomeFormatado);
         }
 
         comboEspecializacao.setItems(especializacoesFormatadas);
-        comboEspecializacao.setPromptText("Selecione uma especialização");
+        comboEspecializacao.setPromptText("Selecione uma Opção");
     }
 
     private String formatarExibicaoEspecializacao(String nomeEnum) {
@@ -72,40 +77,124 @@ public class TelaCadastroAdvogado {
             case "DireitoDoConsumidor":
                 return "Direito do Consumidor";
             default:
-                String formatted = nomeEnum.replaceAll("([A-Z])", " $1").trim(); // Adiciona espaço antes das letras
-                                                                                 // maiúsculas
-                return formatted.substring(0, 1).toUpperCase() + formatted.substring(1);
+                String formatted = nomeEnum.replaceAll("([A-Z])", " $1").trim(); 
+                                                                                 
+                if (formatted.length() > 0) {
+                    return formatted.substring(0, 1).toUpperCase() + formatted.substring(1);
+                } else {
+                    return ""; 
+                }
         }
     }
 
     @FXML
     void cadastrarAdvogado(ActionEvent event) {
         String nome = campoNomeAdvogado.getText();
-        String idadeTexto = campoIdade.getText();
         String telefone = campoTelefone.getText();
         String endereco = campoEndereco.getText();
         String senha = campoSenha.getText();
         String nomeUsuario = campoNomeUsuario.getText();
         String esp = comboEspecializacao.getValue();
 
-        int idade;
+        String idadeTexto = campoIdade.getText();
+        int idade = 0;
 
-        try {
-            idade = Integer.parseInt(idadeTexto);
-        } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.ERROR, "Erro de Validação", "A idade deve ser um número válido");
+        if (nome.isEmpty() || telefone.isEmpty() || endereco.isEmpty() || 
+                senha.isEmpty() || nomeUsuario.isEmpty() || idadeTexto.isEmpty() || esp.isEmpty() || esp == null) {
+
+            MensagemUtil.exibirAviso("Por favor, preencha todos os campos");
             return;
         }
-        
+
+        if (!idadeTexto.isEmpty()) {
+            try {
+                idade = Integer.parseInt(idadeTexto);
+                if (idade < 0) {
+                    MensagemUtil.exibirAviso("A idade deve ser um número positivo");
+                    return;
+                } else if (idade < 18) {
+                    MensagemUtil.exibirAviso("Não é permitido o cadastro de menor de idade");
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                MensagemUtil.exibirAviso("Por favor, insira um número válido para a idade.");
+                return;
+            }
+        }
+        Connection conn = null;
+        try {
+            conn = ConexaoBD.conectar();
+            if (conn == null) {
+                MensagemUtil.exibirErro("Não foi possivel conectar com o banco");
+                return;
+            }
+
+            UsuarioDAO usuarioDAO = new UsuarioDAO(conn);
+            AdvogadoDAO advogadoDAO = new AdvogadoDAO(conn);
+
+            Usuario novoUsuario = new Usuario(nome, telefone, endereco, idade, nomeUsuario, senha, "advogado");
+            
+            int usuarioId = usuarioDAO.inserirUsuario(novoUsuario);
+
+            if (usuarioId != -1) {
+
+                Especializacao especializacaoEnum = null;
+
+                try {
+
+                    boolean foundEnum = false;
+                    for (Especializacao espValue : Especializacao.values()) {
+                       
+                        if (formatarExibicaoEspecializacao(espValue.name()).equals(esp)) {
+                            especializacaoEnum = espValue; 
+                            foundEnum = true;
+                            break; 
+                        }
+                    }
+                    if (!foundEnum) {
+                         
+                         throw new IllegalArgumentException("Especialização selecionada não mapeada: " + esp);
+                    }
+
+                } catch (IllegalArgumentException e) {
+                    MensagemUtil.exibirErro("Especialização selecionada inválida.");
+                    return;
+                }
+
+                Advogado novoAdvogado = new Advogado(usuarioId, especializacaoEnum);
+
+                boolean advoagadoInserido = advogadoDAO.inserirAdvogado(novoAdvogado);
+
+                if (advoagadoInserido) {
+                    MensagemUtil.exibirSucesso("Advogado cadastro com sucesso!");
+                    limparCadastroAdvogado(event);
+                } else {
+                    MensagemUtil.exibirErro("Falha ao cadastrar advogado");
+                }
+            } else {
+                MensagemUtil.exibirErro("Falha ao cadastrar usuario");
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro de banco de dados ao cadastrar advogado: " + e.getMessage());
+            e.printStackTrace();
+            MensagemUtil.exibirErro("Ocorreu um erro ao cadastrar. Tente novemente");
+        } catch (Exception e) {
+            System.err.println("Erro inesperado ao cadastrar advogado: " + e.getMessage());
+            e.printStackTrace();
+            MensagemUtil.exibirErro("Ocorreu um erro inesperado. Tente novamente");
+        }
+
     }
 
     @FXML
     void limparCadastroAdvogado(ActionEvent event) {
         campoEndereco.clear();
-        campoIdade.clear();
+        campoTelefone.clear();
         campoNomeAdvogado.clear();
         campoSenha.clear();
         comboEspecializacao.setValue(null);
+        campoNomeUsuario.clear();
+        campoIdade.clear();
     }
 
     @FXML
@@ -119,13 +208,5 @@ public class TelaCadastroAdvogado {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    private void showAlert(Alert.AlertType alertType, String title, String message) {
-        Alert alert = new Alert(alertType);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 }
