@@ -1,8 +1,14 @@
 package controller;
 
+import Util.MensagemUtil;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
 public class TelaFuncionalidadeCliente {
 
@@ -17,6 +23,13 @@ public class TelaFuncionalidadeCliente {
 
     @FXML
     private Button botaoVoltar;
+
+    private int idUsuarioLogado;
+
+    public void setUsuarioLogado(int idUsuario){
+        this.idUsuarioLogado = idUsuario;
+        System.out.println("Cliente logado com Sucesso!");
+    }
 
     @FXML
     void encerrarProcesso(ActionEvent event) {
@@ -34,16 +47,38 @@ public class TelaFuncionalidadeCliente {
     }
 
     @FXML
-    void voltarLoginCliente(ActionEvent event) {
+    void editarCadastro(ActionEvent event) {
         try {
-            javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/view/TelaLogin.fxml"));
-            javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new javafx.scene.Scene(root));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TelaEdicaoCliente.fxml"));
+            Parent root = loader.load();
+            
+            TelaEdicaoCliente controller = loader.getController(); 
+            if (controller != null) {
+                controller.setUsuarioLogado(this.idUsuarioLogado);
+            }
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
         } catch (Exception e) {
             e.printStackTrace();
+            MensagemUtil.exibirErro("Não foi possível carregar a tela de edição de perfil.");
+        }
+    }
+
+    @FXML
+    void voltarLoginCliente(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/view/TelaLogin.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            MensagemUtil.exibirErro("Não foi possível voltar à tela de login.");
+
         }
         
     }
 
 }
-

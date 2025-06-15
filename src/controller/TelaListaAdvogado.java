@@ -18,7 +18,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import model.AdvogadoListagem;
+import model.ListaAdvogado;
 import model.Enums.Especializacao;
 
 public class TelaListaAdvogado {
@@ -33,32 +33,30 @@ public class TelaListaAdvogado {
     private TextField campoNome;
 
     @FXML
-    private TableColumn<AdvogadoListagem, String> colunaEspecializacao;
+    private TableColumn<ListaAdvogado, String> colunaEspecializacao;
 
     @FXML
-    private TableColumn<AdvogadoListagem, Integer> colunaID;
+    private TableColumn<ListaAdvogado, Integer> colunaId;
 
     @FXML
-    private TableColumn<AdvogadoListagem, String> colunaNome;
+    private TableColumn<ListaAdvogado, String> colunaNome;
 
     @FXML
     private ComboBox<String> comboEspecializacao;
 
     @FXML
-    private TableView<AdvogadoListagem> tabelaAdvogados;
+    private TableView<ListaAdvogado> tabelaAdvogados;
 
-    private ObservableList<AdvogadoListagem> listaAdvogado = FXCollections.observableArrayList();
+    private ObservableList<ListaAdvogado> listaAdvogado = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
-        colunaID.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colunaId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colunaNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
 
         colunaEspecializacao.setCellValueFactory(cellData -> {
             String especializacaoRaw = cellData.getValue().getEspecializacao();
-            return new javafx.beans.property.SimpleStringProperty(
-                    EspecializacaoFormatter.formatarParaExibicao(especializacaoRaw));
-
+            return new javafx.beans.property.SimpleStringProperty(EspecializacaoFormatter.formatarParaExibicao(especializacaoRaw));
         });
 
         ObservableList<String> especializacaoParaFiltro = FXCollections.observableArrayList();
@@ -96,7 +94,7 @@ public class TelaListaAdvogado {
 
             }
             
-            List<AdvogadoListagem> resultadoBusca = advogadoDAO.listarAdvogados(nomeFiltro, especializacaoEnumName);
+            List<ListaAdvogado> resultadoBusca = advogadoDAO.listarAdvogados(nomeFiltro, especializacaoEnumName);
             
             listaAdvogado.setAll(resultadoBusca);
         } catch (SQLException e) {

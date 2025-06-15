@@ -53,7 +53,7 @@
             </Label>
             <TextField fx:id="campoNomeUsuario" layoutX="180.0" layoutY="286.0" />
             <PasswordField fx:id="campoSenha" layoutX="367.0" layoutY="286.0" />
-            <Button fx:id="botaoCadastrar" layoutX="219.0" layoutY="332.0" mnemonicParsing="false" onAction="#cadastrarCliente" prefHeight="25.0" prefWidth="84.0" text="Cadastrar" />
+            <Button fx:id="botaoCadastrar" defaultButton="true" layoutX="219.0" layoutY="332.0" mnemonicParsing="false" onAction="#cadastrarCliente" prefHeight="25.0" prefWidth="84.0" text="Cadastrar" />
             <Button fx:id="botaoLimpar" layoutX="344.0" layoutY="332.0" mnemonicParsing="false" onAction="#limparCadastro" prefHeight="25.0" prefWidth="84.0" text="Limpar" />
             <Button fx:id="botaoVoltar" layoutX="73.0" layoutY="48.0" mnemonicParsing="false" onAction="#voltarTela" prefHeight="25.0" prefWidth="64.0" text="Voltar" />
          </children>

@@ -31,7 +31,7 @@
             </Label>
             <TextField fx:id="campoUsuario" layoutX="246.0" layoutY="129.0" prefHeight="25.0" prefWidth="164.0" />
             <PasswordField fx:id="campoSenha" layoutX="246.0" layoutY="188.0" prefHeight="25.0" prefWidth="164.0" />
-            <Button fx:id="botaoLogar" layoutX="246.0" layoutY="228.0" mnemonicParsing="false" onAction="#logar" prefHeight="25.0" prefWidth="58.0" style="-fx-background-color: black;" text="Entrar" textFill="WHITE" />
+            <Button fx:id="botaoLogar" defaultButton="true" layoutX="246.0" layoutY="228.0" mnemonicParsing="false" onAction="#logar" prefHeight="25.0" prefWidth="58.0" style="-fx-background-color: black;" text="Entrar" textFill="WHITE" />
             <Button fx:id="botaoCadastrar" layoutX="320.0" layoutY="228.0" mnemonicParsing="false" onAction="#cadastrar" prefHeight="25.0" prefWidth="87.0" style="-fx-background-color: black;" text="Cadastrar-se" textFill="WHITE" />
          </children>
     </AnchorPane>

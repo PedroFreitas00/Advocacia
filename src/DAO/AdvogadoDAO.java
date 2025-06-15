@@ -8,7 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.Advogado;
-import model.AdvogadoListagem;
+import model.ListaAdvogado;
+import model.Enums.Especializacao;
 
 public class AdvogadoDAO {
 
@@ -35,7 +36,7 @@ public class AdvogadoDAO {
         }
     }
 
-    public List<AdvogadoListagem> listarAdvogados(String nomeFiltro, String especializacaoFiltro) throws SQLException {
+    public List<ListaAdvogado> listarAdvogados(String nomeFiltro, String especializacaoFiltro) throws SQLException {
         StringBuilder sqBuilder = new StringBuilder("Select u.id, u.nome, a.especializacao ")
                 .append("FROM usuarios u ")
                 .append("JOIN advogados a ON u.id = a.id ")
@@ -58,7 +59,7 @@ public class AdvogadoDAO {
             sqBuilder.append(" AND ").append(String.join(" AND ", condicoes));
         }
 
-        List<AdvogadoListagem> advogadosListagem = new ArrayList<>();
+        List<ListaAdvogado> advogadosListagem = new ArrayList<>();
         ResultSet rs = null;
 
         try (PreparedStatement pstmt = conexao.prepareStatement(sqBuilder.toString())) {
@@ -74,7 +75,7 @@ public class AdvogadoDAO {
                 String nome = rs.getString("nome");
                 String especializacaoStr = rs.getString("especializacao");
 
-                AdvogadoListagem advogado = new AdvogadoListagem(id, nome, especializacaoStr);
+                ListaAdvogado advogado = new ListaAdvogado(id, nome, especializacaoStr);
                 advogadosListagem.add(advogado);
             }
         } catch (SQLException e) {
@@ -93,7 +94,40 @@ public class AdvogadoDAO {
         return advogadosListagem;
     }
 
-    public List<AdvogadoListagem> listarTodosAdvogado() throws SQLException{
+    public List<ListaAdvogado> listarTodosAdvogado() throws SQLException{
         return listarAdvogados(null, null);
+    }
+
+    public boolean atualizarAdvogado(Advogado advogado) throws SQLException{
+        String sql = "UPDATE advogados SET especializacao = ?::especializacao_tipo WHERE id = ?";
+        try (PreparedStatement pstmt = conexao.prepareStatement(sql)){
+            pstmt.setString(1, advogado.getEsp().name());
+            pstmt.setInt(2, advogado.getId());
+            int linhasAfetadas = pstmt.executeUpdate();
+            return linhasAfetadas > 0;            
+        } catch (SQLException e) {
+            System.err.println("Erro ao atualizar advogado: " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public Advogado buscAdvogadoPorId(int id) throws SQLException{
+        String sql = "SELECT id, especializacao FROM advogados WHERE id = ?";
+        Advogado advogado = null;
+        try (PreparedStatement pstmt = conexao.prepareStatement(sql)){
+            pstmt.setInt(1, id);
+            try(ResultSet rs = pstmt.executeQuery()){
+                if(rs.next()){
+                    Especializacao especializacao = Especializacao.valueOf(rs.getString("especializacao"));
+                    advogado = new Advogado(rs.getInt("id"), especializacao);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao buscar advogado por ID: " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
+        return advogado;
     }
 }

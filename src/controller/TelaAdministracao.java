@@ -7,22 +7,19 @@ import javafx.scene.control.Button;
 public class TelaAdministracao {
 
     @FXML
-    private Button cadastrarAdministrador;
+    private Button botaoCadastrarAdministrador;
 
     @FXML
-    private Button cadastrarAdvogado;
+    private Button botaoCadastrarAdvogado;
 
     @FXML
-    private Button verAdvogados;
+    private Button botaoVerAdvogados;
 
     @FXML
-    private Button verHistoricoProcessos;
+    private Button botaoVerHistoricoProcessos;
 
     @FXML
-    private Button verSolicitacaoProcesso;
-
-    @FXML
-    private Button voltarTelaLoginAdmin;
+    private Button botaoVoltar;
 
     @FXML
     void cadastrarAdministrador(ActionEvent event) {
@@ -62,15 +59,22 @@ public class TelaAdministracao {
         }
     }
 
-    @FXML
-    void verSolicitacaoProcessos(ActionEvent event) {
 
+    @FXML
+    void voltarTela(ActionEvent event) {
+        try {
+            javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/view/TelaLogin.fxml"));
+            javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new javafx.scene.Scene(root));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
-    void voltarTelaLoginAdmin(ActionEvent event) {
+    void verListaClientes(ActionEvent event) {
         try {
-            javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/view/TelaLogin.fxml"));
+            javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/view/TelaListaCliente.fxml"));
             javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new javafx.scene.Scene(root));
         } catch (Exception e) {

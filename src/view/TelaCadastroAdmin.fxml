@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="TelaCadastroAdmin">
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaCadastroAdmin">
   <children>
       <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="400.0" prefWidth="640.0">
          <children>
@@ -53,7 +53,7 @@
             <TextField fx:id="campoTelefone" layoutX="363.0" layoutY="200.0" />
             <TextField fx:id="campoNomeUsuario" layoutX="179.0" layoutY="279.0" />
             <PasswordField fx:id="campoSenha" layoutX="367.0" layoutY="279.0" />
-            <Button fx:id="boataoCadastrar" layoutX="241.0" layoutY="329.0" mnemonicParsing="false" onAction="#cadastrarAdmin" prefHeight="25.0" prefWidth="75.0" text="Cadastrar" />
+            <Button fx:id="boataoCadastrar" defaultButton="true" layoutX="241.0" layoutY="329.0" mnemonicParsing="false" onAction="#cadastrarAdmin" prefHeight="25.0" prefWidth="75.0" text="Cadastrar" />
             <Button fx:id="botaoLimpar" layoutX="381.0" layoutY="329.0" mnemonicParsing="false" onAction="#limparCadastro" prefHeight="25.0" prefWidth="75.0" text="Limpar" />
             <Button fx:id="botaoVoltar" layoutX="76.0" layoutY="50.0" mnemonicParsing="false" onAction="#voltarTela" text="Voltar" />
          </children>

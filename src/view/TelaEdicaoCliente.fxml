@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaEdicaoCliente">
+  <children>
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+           <children>
+             <Label alignment="CENTER" layoutX="246.0" layoutY="30.0" prefHeight="27.0" prefWidth="165.0" text="Editar Perfil do Cliente">
+                 <font>
+                   <Font size="16.0" />
+                 </font>
+             </Label>
+             
+             <Label layoutX="180.0" layoutY="70.0" prefHeight="19.0" prefWidth="52.0" text="Nome:">
+                 <font>
+                   <Font size="14.0" />
+                 </font>
+             </Label>
+             <TextField fx:id="campoNome" layoutX="179.0" layoutY="95.0" />
+             
+             <Label layoutX="362.0" layoutY="70.0" prefHeight="20.0" prefWidth="75.0" text="Idade:">
+                 <font>
+                   <Font size="14.0" />
+                 </font>
+             </Label>
+             <TextField fx:id="campoIdade" layoutX="362.0" layoutY="95.0" />
+             
+             <Label layoutX="179.0" layoutY="140.0" prefHeight="20.0" prefWidth="75.0" text="Endereço:">
+                 <font>
+                   <Font size="14.0" />
+                 </font>
+             </Label>
+             <TextField fx:id="campoEndereco" layoutX="179.0" layoutY="165.0" />
+             
+             <Label layoutX="362.0" layoutY="140.0" prefHeight="20.0" prefWidth="75.0" text="Telefone:">
+                 <font>
+                   <Font size="14.0" />
+                 </font>
+             </Label>
+             <TextField fx:id="campoTelefone" layoutX="362.0" layoutY="165.0" />
+             
+             <!-- Campos para Senha (opcional, se quiser permitir mudança de senha) -->
+             <Label layoutX="180.0" layoutY="210.0" prefHeight="20.0" prefWidth="124.0" text="Nova Senha:">
+                 <font>
+                   <Font size="14.0" />
+                 </font>
+             </Label>
+             <PasswordField fx:id="campoNovaSenha" layoutX="179.0" layoutY="235.0" />
+             
+             <Label layoutX="366.0" layoutY="210.0" prefHeight="20.0" prefWidth="124.0" text="Confirmar Senha:">
+                 <font>
+                   <Font size="14.0" />
+                 </font>
+             </Label>
+             <PasswordField fx:id="campoConfirmarSenha" layoutX="367.0" layoutY="235.0" />
+             
+             <!-- Botões -->
+             <Button fx:id="botaoSalvar" defaultButton="true" layoutX="219.0" layoutY="300.0" mnemonicParsing="false" onAction="#salvarEdicao" prefHeight="25.0" prefWidth="84.0" text="Salvar" />
+             <Button fx:id="botaoLimpar" layoutX="344.0" layoutY="300.0" mnemonicParsing="false" onAction="#limparEdicao" prefHeight="25.0" prefWidth="84.0" text="Limpar" />
+             <Button fx:id="botaoVoltar" layoutX="73.0" layoutY="48.0" mnemonicParsing="false" onAction="#voltarTela" prefHeight="25.0" prefWidth="64.0" text="Voltar" />
+           </children>
+    </AnchorPane>
+  </children>
+</VBox>
