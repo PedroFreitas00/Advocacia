@@ -55,13 +55,22 @@ public class TelaCadastroCliente {
         
         
 
-        if (nomeUsuario.isEmpty() || nome.isEmpty() || idadeTexto.isEmpty() ||
+        if (nomeUsuario.trim().isEmpty() || nome.isEmpty() || idadeTexto.isEmpty() ||
                 endereco.isEmpty() || telefone.isEmpty() || senha.isEmpty()) {
 
             MensagemUtil.exibirAviso("Por favor, preencha todos os campos.");
             return;
         }
 
+        String regexTelefone = "^\\(\\d{2}\\)\\d{9}$";
+        if(telefone.trim().isEmpty()){
+            MensagemUtil.exibirAviso("O telefone não pode estar vazio.");
+            return;
+        }
+        if(!telefone.matches(regexTelefone)){
+            MensagemUtil.exibirAviso("O telefone deve estar no formato (XX)XXXXXXXXX. Ex: (11)987654321");
+            return;
+        }
         int idade;
         try {
             idade = Integer.parseInt(idadeTexto);

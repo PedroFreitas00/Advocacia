@@ -25,9 +25,11 @@ public class TelaFuncionalidadeCliente {
     private Button botaoVoltar;
 
     private int idUsuarioLogado;
+    private String nomeUsuarioLogado;
 
-    public void setUsuarioLogado(int idUsuario){
+    public void setUsuarioLogado(int idUsuario, String nomeUsuario){
         this.idUsuarioLogado = idUsuario;
+        this.nomeUsuarioLogado = nomeUsuario;
         System.out.println("Cliente logado com Sucesso!");
     }
 
@@ -38,7 +40,22 @@ public class TelaFuncionalidadeCliente {
 
     @FXML
     void solicitarProcesso(ActionEvent event) {
+        
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TelaSolicitacaoProcesso.fxml"));
+            Parent root = loader.load();
 
+            TelaSolicitacaoProcesso controller = loader.getController();
+            if(controller != null){
+                controller.setDadosClienteLogado(this.idUsuarioLogado, this.nomeUsuarioLogado);
+            }
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            MensagemUtil.exibirErro("Nao foi possivel carregar a tela de solicitacao de processo");
+        }
     }
 
     @FXML

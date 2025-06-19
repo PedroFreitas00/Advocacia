@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaProcessoAnalise">
+  <children>
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label layoutX="242.0" layoutY="26.0" prefHeight="25.0" prefWidth="157.0" text="Processos em Análise">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tabelaProcessoAnalise" layoutX="186.0" layoutY="61.0" prefHeight="266.0" prefWidth="439.0">
+              <columns>
+                <TableColumn fx:id="colunaId" prefWidth="58.0" text="ID" />
+                <TableColumn fx:id="colunaCliente" prefWidth="133.0" text="Cliente" />
+                  <TableColumn fx:id="colunaDescricao" prefWidth="136.0" text="Descrição" />
+                  <TableColumn fx:id="colunaDataSolicitacao" prefWidth="110.0" text="Data Solic." />
+              </columns>
+            </TableView>
+            <Label layoutX="21.0" layoutY="164.0" prefHeight="20.0" prefWidth="113.0" text="Nome:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutX="21.0" layoutY="72.0" prefHeight="18.0" prefWidth="113.0" text="Filtros">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="21.0" layoutY="99.0" prefHeight="20.0" prefWidth="113.0" text="Id:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="21.0" layoutY="225.0" prefHeight="20.0" prefWidth="113.0" text="Data Solicitação:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="campoId" layoutX="21.0" layoutY="126.0" prefHeight="25.0" prefWidth="123.0" />
+            <TextField fx:id="campoNome" layoutX="21.0" layoutY="188.0" prefHeight="25.0" prefWidth="123.0" />
+            <DatePicker fx:id="dataPickerSolicitacao" layoutX="21.0" layoutY="251.0" prefHeight="25.0" prefWidth="146.0" />
+            <Button fx:id="botaoBuscar" layoutX="21.0" layoutY="296.0" mnemonicParsing="false" onAction="#buscarProcesso" text="Buscar" />
+            <Button fx:id="botaoLimpar" layoutX="93.0" layoutY="296.0" mnemonicParsing="false" onAction="#limparFiltro" text="Limpar" />
+         </children>
+    </AnchorPane>
+  </children>
+</VBox>

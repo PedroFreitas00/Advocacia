@@ -231,7 +231,7 @@ public class TelaEdicaoAdvogado {
 
             TelaFuncionalidadeAdvogado controller = loader.getController();
             if(controller != null){
-                controller.setUsuarioLogado(this.idUsuarioLogado);
+                controller.setUsuarioLogado(this.idUsuarioLogado, this.usuarioLogado.getNome());
             }
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

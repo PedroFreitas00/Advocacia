@@ -100,47 +100,47 @@ public class TelaLogin extends Application {
 
             if (rs.next()) {
                 int idUsuarioLogado = rs.getInt("id");
+                String nomeCompletoUsuario = rs.getString("nome");
                 String tipoUsuario = rs.getString("tipo");
                 System.out.println("Login realizado com sucesso! Tipo de usuario: " + tipoUsuario);
 
                 String fxmlPath = "";
                 FXMLLoader loader = null;
+                Parent root = null;
+
                 switch ((tipoUsuario)) {
                     case "cliente":
                         fxmlPath = "/view/TelaFuncionalidadeCliente.fxml";
                         loader = new FXMLLoader(getClass().getResource(fxmlPath));
-                        Parent rootCliente = loader.load();
+                        root = loader.load();
                         TelaFuncionalidadeCliente clienteController = loader.getController();
                         if (clienteController != null) {
-                            clienteController.setUsuarioLogado(idUsuarioLogado);
+                            clienteController.setUsuarioLogado(idUsuarioLogado, nomeCompletoUsuario);
                         }
-                        Stage stageCliente = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                        stageCliente.setScene(new Scene(rootCliente));
-                        stageCliente.show();
                         break;
                     case "advogado":
                         fxmlPath = "/view/TelaFuncionalidadeAdvogado.fxml";
                         loader = new FXMLLoader(getClass().getResource(fxmlPath));
-                        Parent rootAdvogado = loader.load();
+                        root = loader.load();
                         TelaFuncionalidadeAdvogado advogadoController = loader.getController();
                         if (advogadoController != null) {
-                            advogadoController.setUsuarioLogado(idUsuarioLogado);
+                            advogadoController.setUsuarioLogado(idUsuarioLogado, nomeCompletoUsuario);
                         }
-                        Stage stageAdvogado = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                        stageAdvogado.setScene(new Scene(rootAdvogado));
-                        stageAdvogado.show();
                         break;
                     case "admin":
                         fxmlPath = "/view/TelaAdministracao.fxml";
                         loader = new FXMLLoader(getClass().getResource(fxmlPath));
-                        Parent rootAdmin = loader.load();
-                        Stage stageAdmin = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                        stageAdmin.setScene(new Scene(rootAdmin));
-                        stageAdmin.show();
+                        root = loader.load();
                         break;
                     default:
                         MensagemUtil.exibirErro("Tipo de usuario desconhecido");
                         return;
+                }
+
+                if(root != null){
+                    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                    stage.setScene(new Scene(root));
+                    stage.show();
                 }
             } else {
                 MensagemUtil.exibirErro("Usuario ou senha incorretos");

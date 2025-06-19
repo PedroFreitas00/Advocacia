@@ -99,10 +99,20 @@ public class TelaCadastroAdvogado {
         String idadeTexto = campoIdade.getText();
         int idade = 0;
 
-        if (nome.isEmpty() || telefone.isEmpty() || endereco.isEmpty() || 
+        if (nome.trim().isEmpty() || telefone.isEmpty() || endereco.isEmpty() || 
                 senha.isEmpty() || nomeUsuario.isEmpty() || idadeTexto.isEmpty() || esp.isEmpty() || esp == null) {
 
             MensagemUtil.exibirAviso("Por favor, preencha todos os campos");
+            return;
+        }
+
+        String regexTelefone = "^\\(\\d{2}\\)\\d{9}$";
+        if(telefone.trim().isEmpty()){
+            MensagemUtil.exibirAviso("O telefone não pode estar vazio.");
+            return;
+        }
+        if(!telefone.matches(regexTelefone)){
+            MensagemUtil.exibirAviso("O telefone deve estar no formato (XX) XXXXXXXXX. Ex: (11) 987654321");
             return;
         }
 

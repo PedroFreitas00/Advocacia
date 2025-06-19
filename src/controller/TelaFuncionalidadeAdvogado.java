@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
+
 public class TelaFuncionalidadeAdvogado {
 
     @FXML
@@ -25,10 +26,11 @@ public class TelaFuncionalidadeAdvogado {
     private Button botaoVoltar;
 
     private int idUsuarioLogado;
+    private String nomeUsuarioLogado;
 
-    public void setUsuarioLogado(int idUsuario) {
+    public void setUsuarioLogado(int idUsuario, String nomeUsuario) {
         this.idUsuarioLogado = idUsuario;
-        System.out.println("Advogado logado com Sucesso");
+        this.nomeUsuarioLogado = nomeUsuario;
     }
 
     @FXML
@@ -58,7 +60,22 @@ public class TelaFuncionalidadeAdvogado {
 
     @FXML
     void verPedidoProcessos(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TelaListaProcessoAdvogado.fxml"));
+            Parent root = loader.load();
+            
+            TelaListaProcessoAdvogado controller = loader.getController();
+            if (controller != null) {
+                controller.setDadosAdvogadoLogado(this.idUsuarioLogado, this.nomeUsuarioLogado);
+            }
 
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            MensagemUtil.exibirErro("Não foi possível carregar a tela de pedidos de processos.");
+        }
     }
 
     @FXML
