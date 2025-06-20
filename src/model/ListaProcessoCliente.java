@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import model.Enums.Especializacao;
 import model.Enums.Status;
 
+// Classe auxiliar para listar processos relacionados a clientes na interface
 public class ListaProcessoCliente {
     
     private Integer id;

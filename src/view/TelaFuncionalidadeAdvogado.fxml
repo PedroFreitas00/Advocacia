@@ -7,19 +7,27 @@
 <?import javafx.scene.text.Font?>
 
 <VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaFuncionalidadeAdvogado">
-  <children>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-         <children>
-            <Label alignment="CENTER" layoutX="238.0" layoutY="37.0" prefHeight="25.0" prefWidth="165.0" text="Tela Funcionalidades">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <Button fx:id="botaoPedidoProcessos" layoutX="238.0" layoutY="106.0" mnemonicParsing="false" onAction="#verPedidoProcessos" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Lista Solicitação de Processos" textFill="WHITE" />
-            <Button fx:id="botaoListaProcessos" layoutX="238.0" layoutY="163.0" mnemonicParsing="false" onAction="#verListaProcessos" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Lista de Processos Aceitos" textFill="WHITE" />
-            <Button fx:id="botaoEditarCadastro" layoutX="238.0" layoutY="222.0" mnemonicParsing="false" onAction="#editarCadastro" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Editar Cadastro" textFill="WHITE" />
-            <Button fx:id="botaoVoltar" layoutX="54.0" layoutY="37.0" mnemonicParsing="false" onAction="#voltarTela" prefHeight="25.0" prefWidth="61.0" style="-fx-background-color: black;" text="Voltar" textFill="WHITE" />
-         </children>
-    </AnchorPane>
-  </children>
+    <children>
+        <AnchorPane prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+            <children>
+
+                <!-- Título -->
+                <Label alignment="CENTER" layoutX="217.0" layoutY="57.0" prefHeight="26.0" prefWidth="206.0" text="Funcionalidades Advogado">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+
+                <!-- Botões principais -->
+                <Button fx:id="botaoPedidoProcessos" layoutX="238.0" layoutY="112.0" mnemonicParsing="false" onAction="#verPedidoProcessos" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Solicitações de Processos" textFill="WHITE" />
+
+                <Button fx:id="botaoListaProcessos" layoutX="238.0" layoutY="169.0" mnemonicParsing="false" onAction="#verListaProcessos" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Processos Aceitos" textFill="WHITE" />
+
+                <Button fx:id="botaoEditarCadastro" layoutX="238.0" layoutY="230.0" mnemonicParsing="false" onAction="#editarCadastro" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Editar Cadastro" textFill="WHITE" />
+
+                <!-- Botão Voltar -->
+                <Button fx:id="botaoVoltar" layoutX="54.0" layoutY="57.0" mnemonicParsing="false" onAction="#voltarTela" prefHeight="25.0" prefWidth="61.0" style="-fx-background-color: black;" text="Voltar" textFill="WHITE" />
+            </children>
+        </AnchorPane>
+    </children>
 </VBox>

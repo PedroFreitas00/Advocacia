@@ -71,6 +71,7 @@ public class ProcessoDAO {
         return idGerado;
     }
 
+    // Lista os processos que estão com status 'Solicitado' e disponíveis para o advogado aceitar
     public List<ListaProcessoAdvogado> listarPedidosProcessos(Integer idAdvogadoLogado, Integer idFiltro,
             String nomeClienteFiltro, LocalDate dataSolicitacaoFiltro) throws SQLException {
         StringBuilder sqlBuilder = new StringBuilder(
@@ -123,6 +124,7 @@ public class ProcessoDAO {
         }
     }
 
+    // Marca que um advogado rejeitou um processo (não aparecerá mais na lista para ele)
     public boolean rejeitarProcessoAdvogado(int processo_id, int advogado_id) throws SQLException {
         String sql = "INSERT INTO processos_advogados_rejeitados (processo_id, advogado_id) VALUES (?, ?) ON CONFLICT (processo_id, advogado_id) DO NOTHING";
         try (PreparedStatement pstmt = conexao.prepareStatement(sql)) {
@@ -137,6 +139,7 @@ public class ProcessoDAO {
         }
     }
 
+    // Lista os processos que o advogado aceitou e estão com status 'Pendente'
     public List<ListaProcessoAdvogado> listaProcessosAceito(Integer idAvogadoLogado, Integer idFiltro,
             String nomeClienteFiltro, LocalDate dataSolicitacaoFiltro) throws SQLException {
         StringBuilder sqlBuilder = new StringBuilder(
@@ -210,6 +213,7 @@ public class ProcessoDAO {
         return processos;
     }
 
+    // Lista os processos de um cliente, com filtros por ID, advogado, status e datas
     public List<ListaProcessoCliente> listarProcessosCliente(
             Integer idCliente,
             Integer idFiltro,
@@ -273,6 +277,7 @@ public class ProcessoDAO {
         return processos;
     }
 
+    // Lista todos os processos do sistema (histórico completo), com filtros
     public List<ListaHistoricoProcesso> listarHistoricoProcesso(Integer idFiltro, String nomeAdvogado, String nomeCliente, String status, LocalDate dataSolicitacao, LocalDate dataEncerramento) throws SQLException{
         List<ListaHistoricoProcesso> lista = new ArrayList<>();
 

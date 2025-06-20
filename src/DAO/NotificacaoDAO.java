@@ -48,6 +48,7 @@ public class NotificacaoDAO {
         return lista;
     }
 
+    // Marca uma notificação específica como vista
     public void marcarComoVisto(int notificacaoId) throws SQLException{
         String sql = "UPDATE notificacoes_processos SET visto = true WHERE id = ?";
         try(PreparedStatement pstmt = conexao.prepareStatement(sql)){
@@ -56,6 +57,7 @@ public class NotificacaoDAO {
         }
     }
 
+    // Marca todas as notificações de um usuário como vistas
     public void marcarNotificacoesComoVistas(int usuarioId) throws SQLException {
         String sql = "UPDATE notificacoes_processos SET visto = true WHERE usuario_id = ?";
         try (PreparedStatement pstmt = conexao.prepareStatement(sql)) {
@@ -64,6 +66,7 @@ public class NotificacaoDAO {
         }
     }
 
+    // Retorna todas as notificações (vistas e não vistas) de um usuário
     public List<Notificacao> buscarNotificacaoPorUsuario(int usuarioId) throws SQLException {
         String sql = "SELECT * FROM notificacoes_processos WHERE usuario_id = ?";
         List<Notificacao> lista = new ArrayList<>();

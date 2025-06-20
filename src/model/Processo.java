@@ -10,11 +10,12 @@ public class Processo {
     private Integer advogadoId;
     private String nomeClienteHistorico;
     private String nomeAdvogadoHistorico;
-    private Status status;
+    private Status status; // Status do processo (ex: solicitado, aceito, pendente)
     private String descricao;
     private LocalDate dataSolicitacao;
     private LocalDate dataEncerramento;
     
+    // Construtores com e sem id para manipulação flexível
     public Processo(Integer clienteId, Integer advogadoId, String nomeClienteHistorico, String nomeAdvogadoHistorico,
         Status status, String descricao, LocalDate dataSolicitacao, LocalDate dataEncerramento) {
         this.clienteId = clienteId;
@@ -48,7 +49,7 @@ public class Processo {
     public void setId(int id) {
         this.id = id;
     }
-
+    
     public Integer getClienteId() {
         return clienteId;
     }

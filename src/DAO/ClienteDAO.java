@@ -34,6 +34,7 @@ public class ClienteDAO {
         }
     }
 
+    // Lista clientes com filtros opcionais de ID, nome e idade
     public List<ListaCliente> listarClientes(Integer idFiltro, String nomeFiltro, Integer idadeFiltro) throws SQLException{
         StringBuilder sqBuilder = new StringBuilder("SELECT id, nome, idade, telefone, endereco ")
                                                     .append("FROM usuarios ")
@@ -95,7 +96,8 @@ public class ClienteDAO {
         }
         return listaCliente;
     }
-
+    
+    // Lista todos os clientes (sem filtro)
     public List<ListaCliente> listarTodosClientes() throws SQLException{
         return listarClientes(null, null, null);
     }

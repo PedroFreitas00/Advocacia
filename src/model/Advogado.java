@@ -4,7 +4,7 @@ import model.Enums.Especializacao;
 
 public class Advogado {
     private int id;
-    Especializacao esp;
+    Especializacao esp; // Enum da especialização
 
     public Advogado(int id, Especializacao esp) {
         this.id = id;

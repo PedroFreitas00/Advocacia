@@ -1,5 +1,5 @@
 package model;
-
+// Classe que representa um usuário do sistema, podendo ser cliente, advogado ou administrador
 public class Usuario {
     private int id;
     private String nome;
@@ -8,8 +8,9 @@ public class Usuario {
     private String endereco;    
     private String nomeUsuario; 
     private String senha;       
-    private String tipo;
+    private String tipo; // tipo do usuário (ex: cliente, advogado, admin)
 
+    // Construtor completo com id
     public Usuario(int id, String nome, String endereco, String telefone, int idade, String nomeUsuario, String senha, String tipo){
         this.id = id;
         this.nome = nome;
@@ -21,6 +22,7 @@ public class Usuario {
         this.tipo = tipo;
     }
     
+    // Construtor para criação sem id (ex: antes de salvar no banco)
     public Usuario(String nome, String telefone, String endereco, int idade, String nomeUsuario, String senha, String tipo){
         this.nome = nome;
         this.telefone = telefone;

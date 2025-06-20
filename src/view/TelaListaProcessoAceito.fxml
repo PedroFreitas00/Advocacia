@@ -11,50 +11,59 @@
 <?import javafx.scene.text.Font?>
 
 <VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaListaProcessoAceito">
-  <children>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-         <children>
-            <Label layoutX="242.0" layoutY="24.0" prefHeight="25.0" prefWidth="157.0" text="Processos em Análise">
-               <font>
-                  <Font size="16.0" />
-               </font>
+    <children>
+        <AnchorPane VBox.vgrow="ALWAYS">
+
+            <!-- Título -->
+            <Label layoutX="230.0" layoutY="20.0" style="-fx-font-weight: bold;" text="Processos em Análise">
+                <font>
+                    <Font size="18.0" />
+                </font>
             </Label>
-            <TableView fx:id="tabelaProcessoAceito" layoutX="186.0" layoutY="61.0" prefHeight="266.0" prefWidth="439.0">
-              <columns>
-                <TableColumn fx:id="colunaId" prefWidth="58.0" text="ID" />
-                <TableColumn fx:id="colunaNomeCliente" prefWidth="133.0" text="Cliente" />
-                  <TableColumn fx:id="colunaDescricao" prefWidth="136.0" text="Descrição" />
-                  <TableColumn fx:id="colunaDataSolicitacao" prefWidth="110.0" text="Data Solic." />
-              </columns>
+
+            <!-- Botão Voltar -->
+            <Button fx:id="botaoVoltar" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" onAction="#voltarTela" style="-fx-background-color: black; -fx-text-fill: white;" text="Voltar" />
+
+            <!-- Tabela -->
+            <TableView fx:id="tabelaProcessoAceito" layoutX="180.0" layoutY="60.0" prefHeight="270.0" prefWidth="440.0">
+                <columns>
+                    <TableColumn fx:id="colunaId" prefWidth="50.0" text="ID" />
+                    <TableColumn fx:id="colunaNomeCliente" prefWidth="120.0" text="Cliente" />
+                    <TableColumn fx:id="colunaDescricao" prefWidth="150.0" text="Descrição" />
+                    <TableColumn fx:id="colunaDataSolicitacao" prefWidth="120.0" text="Data Solic." />
+                </columns>
             </TableView>
-            <Label layoutX="21.0" layoutY="164.0" prefHeight="20.0" prefWidth="113.0" text="Nome:">
-               <font>
-                  <Font size="14.0" />
-               </font>
+
+            <!-- Filtros -->
+            <Label layoutX="25.0" layoutY="70.0" style="-fx-font-weight: bold;" text="Filtros">
+                <font>
+                    <Font size="14.0" />
+                </font>
             </Label>
-            <Label alignment="CENTER" layoutX="21.0" layoutY="72.0" prefHeight="18.0" prefWidth="113.0" text="Filtros">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label layoutX="21.0" layoutY="99.0" prefHeight="20.0" prefWidth="113.0" text="Id:">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label layoutX="21.0" layoutY="225.0" prefHeight="20.0" prefWidth="113.0" text="Data Solicitação:">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="campoId" layoutX="21.0" layoutY="126.0" prefHeight="25.0" prefWidth="123.0" />
-            <TextField fx:id="campoNome" layoutX="21.0" layoutY="188.0" prefHeight="25.0" prefWidth="123.0" />
-            <DatePicker fx:id="dataPickerSolicitacao" layoutX="21.0" layoutY="251.0" prefHeight="25.0" prefWidth="146.0" />
-            <Button fx:id="botaoBuscar" defaultButton="true" layoutX="21.0" layoutY="296.0" mnemonicParsing="false" onAction="#buscarProcesso" text="Buscar" />
-            <Button fx:id="botaoLimpar" layoutX="93.0" layoutY="296.0" mnemonicParsing="false" onAction="#limparFiltro" text="Limpar" />
-            <Button fx:id="botaoVoltar" layoutX="30.0" layoutY="24.0" mnemonicParsing="false" onAction="#voltarTela" text="Voltar" />
-            <Button fx:id="botaoEncerrar" layoutX="186.0" layoutY="343.0" mnemonicParsing="false" onAction="#encerrarProcesso" text="Encerrar" />
-         </children>
-    </AnchorPane>
-  </children>
+
+            <Label layoutX="25.0" layoutY="100.0" style="-fx-font-weight: bold;" text="ID:" />
+            <TextField fx:id="campoId" layoutX="25.0" layoutY="120.0" prefWidth="130.0" />
+
+            <Label layoutX="25.0" layoutY="160.0" text="Nome:">
+            <font>
+               <Font name="System Bold" size="12.0" />
+            </font></Label>
+            <TextField fx:id="campoNome" layoutX="25.0" layoutY="180.0" prefWidth="130.0" />
+
+            <Label layoutX="25.0" layoutY="220.0" text="Data Solicitação:">
+            <font>
+               <Font name="System Bold" size="12.0" />
+            </font></Label>
+            <DatePicker fx:id="dataPickerSolicitacao" layoutX="25.0" layoutY="240.0" prefWidth="130.0" />
+
+            <!-- Botões dos filtros -->
+            <Button fx:id="botaoBuscar" layoutX="25.0" layoutY="280.0" onAction="#buscarProcesso" style="-fx-background-color: black; -fx-text-fill: white;" text="Buscar" />
+
+            <Button fx:id="botaoLimpar" layoutX="100.0" layoutY="280.0" onAction="#limparFiltro" style="-fx-background-color: black; -fx-text-fill: white;" text="Limpar" />
+
+            <!-- Botão de Encerrar -->
+            <Button fx:id="botaoEncerrar" layoutX="180.0" layoutY="340.0" onAction="#encerrarProcesso" style="-fx-background-color: black; -fx-text-fill: white;" text="Encerrar" />
+
+        </AnchorPane>
+    </children>
 </VBox>

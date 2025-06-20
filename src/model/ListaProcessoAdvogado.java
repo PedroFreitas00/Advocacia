@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
+// Classe auxiliar para listar processos para advogados
 public class ListaProcessoAdvogado {
     private int id;
     private String nomeClienteHistorico;
@@ -37,6 +38,5 @@ public class ListaProcessoAdvogado {
     public LocalDate getDataSolicitacao() {
         return dataSolicitacao;
     }
-
     
 }

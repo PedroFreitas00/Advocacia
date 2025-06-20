@@ -8,7 +8,8 @@ import DAO.NotificacaoDAO;
 import model.Notificacao;
 
 public class NotificacaoUtil {
-    
+
+    // Exibe todas as notificações não vistas do usuário e marca como vistas
     public static void exibirNotificacoes(int usuarioId, Connection conn){
         try{
             NotificacaoDAO notificacaoDAO = new NotificacaoDAO(conn);
@@ -30,6 +31,7 @@ public class NotificacaoUtil {
         }
     }
 
+    // Verifica todas as notificações do usuário, exibe em uma mensagem única e apaga do banco
     public void verificarNotificacoes(Connection conn, int usuarioId){
         try {
             NotificacaoDAO notificacaoDAO = new NotificacaoDAO(conn);

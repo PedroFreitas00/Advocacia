@@ -36,6 +36,7 @@ public class AdvogadoDAO {
         }
     }
 
+    // Lista advogados com filtros opcionais de nome e especialização
     public List<ListaAdvogado> listarAdvogados(String nomeFiltro, String especializacaoFiltro) throws SQLException {
         StringBuilder sqBuilder = new StringBuilder("Select u.id, u.nome, a.especializacao ")
                 .append("FROM usuarios u ")
@@ -94,10 +95,12 @@ public class AdvogadoDAO {
         return advogadosListagem;
     }
 
+    // Lista todos os advogados (sem filtro)
     public List<ListaAdvogado> listarTodosAdvogado() throws SQLException{
         return listarAdvogados(null, null);
     }
 
+    // Atualiza a especialização de um advogado
     public boolean atualizarAdvogado(Advogado advogado) throws SQLException{
         String sql = "UPDATE advogados SET especializacao = ?::especializacao_tipo WHERE id = ?";
         try (PreparedStatement pstmt = conexao.prepareStatement(sql)){

@@ -5,7 +5,7 @@ import model.Enums.Especializacao;
 
 public class EspecializacaoFormatter {
 
-   
+   // Formata nome do enum para uma string amigável para exibição
     public static String formatarParaExibicao(String nomeEnum) {
         switch (nomeEnum) {
             case "direitoCriminal":

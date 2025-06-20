@@ -3,6 +3,7 @@ package model.Util;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
+//Exibição de Mensagens para cada ação dos usuários
 public class MensagemUtil {
 
     public static void exibirSucesso(String mensagem) {

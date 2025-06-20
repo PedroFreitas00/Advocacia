@@ -9,19 +9,32 @@
 
 <VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaSolicitacaoProcesso">
   <children>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-         <children>
-            <Label layoutX="231.0" layoutY="31.0" prefHeight="30.0" prefWidth="179.0" text="Solicitação de Processos">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <Label layoutX="165.0" layoutY="106.0" prefHeight="30.0" prefWidth="179.0" text="Digite o motivo do processo:" />
-            <TextArea fx:id="textAreaDescricao" layoutX="165.0" layoutY="151.0" prefHeight="110.0" prefWidth="269.0" />
-            <Button fx:id="botaoEnviar" layoutX="207.0" layoutY="291.0" mnemonicParsing="false" onAction="#enviarProcesso" text="Enviar" />
-            <Button fx:id="botaoLimpar" layoutX="320.0" layoutY="291.0" mnemonicParsing="false" onAction="#limparProcesso" text="limpar" />
-            <Button fx:id="botaoVoltar" layoutX="54.0" layoutY="34.0" mnemonicParsing="false" onAction="#voltarTela" text="Voltar" />
-         </children>
+    <AnchorPane VBox.vgrow="ALWAYS">
+
+      <!-- Título -->
+      <Label layoutX="230.0" layoutY="20.0" style="-fx-font-weight: bold;" text="Solicitação de Processos">
+        <font>
+          <Font size="18.0" />
+        </font>
+      </Label>
+
+      <!-- Botão Voltar -->
+      <Button fx:id="botaoVoltar" layoutX="20.0" layoutY="20.0" onAction="#voltarTela" prefHeight="27.0" prefWidth="60.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Voltar" />
+
+      <!-- Label para motivo -->
+      <Label layoutX="165.0" layoutY="80.0" text="Digite o motivo do processo:">
+            <font>
+               <Font name="System Bold" size="14.0" />
+            </font></Label>
+
+      <!-- TextArea para descrição -->
+      <TextArea fx:id="textAreaDescricao" layoutX="165.0" layoutY="115.0" prefHeight="120.0" prefWidth="310.0" />
+
+      <!-- Botões -->
+      <Button fx:id="botaoEnviar" layoutX="200.0" layoutY="255.0" onAction="#enviarProcesso" prefWidth="90.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Enviar" />
+
+      <Button fx:id="botaoLimpar" layoutX="310.0" layoutY="255.0" onAction="#limparProcesso" prefWidth="90.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Limpar" />
+
     </AnchorPane>
   </children>
 </VBox>

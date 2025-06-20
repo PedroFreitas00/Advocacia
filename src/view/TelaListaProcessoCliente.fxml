@@ -10,26 +10,35 @@
 
 <VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaListaProcessoCliente">
   <children>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-         <children>
-            <Label layoutX="269.0" layoutY="20.0" prefHeight="25.0" prefWidth="124.0" text="Meus Processos">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <TableView fx:id="tabelaMeusProcessos" layoutX="54.0" layoutY="69.0" prefHeight="241.0" prefWidth="554.0">
-              <columns>
-                <TableColumn fx:id="colunaId" prefWidth="52.0" text="Id" />
-                <TableColumn fx:id="colunaNome" prefWidth="100.0" text="Advogado" />
-                  <TableColumn fx:id="colunaEspecializacao" prefWidth="94.0" text="Especialização" />
-                  <TableColumn fx:id="colunaDescricao" prefWidth="126.0" text="Descrição" />
-                  <TableColumn fx:id="colunaStatus" prefWidth="83.0" text="Status" />
-                  <TableColumn fx:id="colunaDataSolicitacao" prefWidth="97.0" text="Data Solic." />
-              </columns>
-            </TableView>
-            <Button fx:id="botaoFiltro" layoutX="54.0" layoutY="341.0" mnemonicParsing="false" onAction="#abrirFiltro" prefHeight="25.0" prefWidth="56.0" text="Filtro" />
-            <Button fx:id="botaoVoltar" layoutX="28.0" layoutY="20.0" mnemonicParsing="false" onAction="#voltarTela" text="Voltar" />
-         </children>
+    <AnchorPane VBox.vgrow="ALWAYS">
+
+      <!-- Título -->
+      <Label layoutX="250.0" layoutY="20.0" style="-fx-font-weight: bold;" text="Meus Processos">
+        <font>
+          <Font size="18.0" />
+        </font>
+      </Label>
+
+      <!-- Botão Voltar -->
+      <Button fx:id="botaoVoltar" layoutX="20.0" layoutY="20.0" onAction="#voltarTela" style="-fx-background-color: black; -fx-text-fill: white;" text="Voltar" />
+
+      <!-- Tabela de processos -->
+      <TableView fx:id="tabelaMeusProcessos" layoutX="40.0" layoutY="70.0" prefHeight="260.0" prefWidth="567.0">
+
+        <columns>
+          <TableColumn fx:id="colunaId" prefWidth="50.0" text="Id" />
+          <TableColumn fx:id="colunaNome" prefWidth="110.0" text="Advogado" />
+          <TableColumn fx:id="colunaEspecializacao" prefWidth="110.0" text="Especialização" />
+          <TableColumn fx:id="colunaDescricao" prefWidth="140.0" text="Descrição" />
+          <TableColumn fx:id="colunaStatus" prefWidth="80.0" text="Status" />
+          <TableColumn fx:id="colunaDataSolicitacao" prefWidth="78.0" text="Data Solic." />
+        </columns>
+
+      </TableView>
+
+      <!-- Botão Filtro -->
+      <Button fx:id="botaoFiltro" layoutX="40.0" layoutY="345.0" onAction="#abrirFiltro" prefHeight="28.0" prefWidth="70.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Filtro" />
+
     </AnchorPane>
   </children>
 </VBox>

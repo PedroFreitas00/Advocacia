@@ -1,26 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaFuncionalidadeCliente">
-  <children>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-         <children>
-            <Label alignment="CENTER" layoutX="247.0" layoutY="46.0" prefHeight="27.0" prefWidth="147.0" text="Funcionalidades">
-               <font>
-                  <Font name="System Bold" size="14.0" />
-               </font>
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaFuncionalidadeCliente">
+    <children>
+        <AnchorPane VBox.vgrow="ALWAYS">
+
+            <!-- Título -->
+            <Label layoutX="220.0" layoutY="20.0" text="Funcionalidades do Cliente"
+                   style="-fx-font-weight: bold;">
+                <font>
+                    <Font size="18.0"/>
+                </font>
             </Label>
-            <Button fx:id="botaoVoltar" layoutX="59.0" layoutY="32.0" mnemonicParsing="false" onAction="#voltarLoginCliente" prefHeight="27.0" prefWidth="73.0" text="Voltar" />
-            <Button fx:id="botaoSolicitarProcesso" layoutX="168.0" layoutY="119.0" mnemonicParsing="false" onAction="#solicitarProcesso" prefHeight="27.0" prefWidth="115.0" text="Solicitar Processo" />
-            <Button fx:id="botaoEncerrarProcesso" layoutX="332.0" layoutY="187.0" mnemonicParsing="false" onAction="#encerrarProcesso" prefHeight="27.0" prefWidth="125.0" text="Encerrar Processo" />
-            <Button fx:id="botaoVisualizarProcesso" layoutX="168.0" layoutY="187.0" mnemonicParsing="false" onAction="#visualizarProcesso" prefHeight="27.0" prefWidth="125.0" text="Visualizar Processo" />
-            <Button fx:id="botaoEditarCadastro" layoutX="332.0" layoutY="119.0" mnemonicParsing="false" onAction="#editarCadastro" prefHeight="27.0" prefWidth="125.0" text="Editar Cadastro" />
-         </children>
-    </AnchorPane>
-  </children>
+
+            <!-- Botão Voltar -->
+            <Button fx:id="botaoVoltar" layoutX="20.0" layoutY="20.0"
+                    onAction="#voltarLoginCliente" text="Voltar"
+                    style="-fx-background-color: black; -fx-text-fill: white;"/>
+
+            <!-- Botões de funcionalidades -->
+            <Button fx:id="botaoSolicitarProcesso" layoutX="180.0" layoutY="90.0"
+                    onAction="#solicitarProcesso" text="Solicitar Processo"
+                    style="-fx-background-color: black; -fx-text-fill: white;"
+                    prefWidth="140.0"/>
+
+            <Button fx:id="botaoEditarCadastro" layoutX="340.0" layoutY="90.0"
+                    onAction="#editarCadastro" text="Editar Cadastro"
+                    style="-fx-background-color: black; -fx-text-fill: white;"
+                    prefWidth="140.0"/>
+
+            <Button fx:id="botaoVisualizarProcesso" layoutX="180.0" layoutY="160.0"
+                    onAction="#visualizarProcesso" text="Visualizar Processo"
+                    style="-fx-background-color: black; -fx-text-fill: white;"
+                    prefWidth="140.0"/>
+
+            <Button fx:id="botaoEncerrarProcesso" layoutX="340.0" layoutY="160.0"
+                    onAction="#encerrarProcesso" text="Encerrar Processo"
+                    style="-fx-background-color: black; -fx-text-fill: white;"
+                    prefWidth="140.0"/>
+
+        </AnchorPane>
+    </children>
 </VBox>

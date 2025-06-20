@@ -11,47 +11,59 @@
 
 <VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaListaCliente">
   <children>
-      <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="401.0" prefWidth="640.0">
-         <children>
-            <Label alignment="CENTER" layoutX="245.0" layoutY="26.0" prefHeight="26.0" prefWidth="150.0" text="Lista de Clientes">
-               <font>
-                  <Font name="System Bold" size="14.0" />
-               </font>
-            </Label>
-            <TableView fx:id="tabelaClientes" layoutX="204.0" layoutY="85.0" prefHeight="275.0" prefWidth="410.0">
-               <columns>
-                  <TableColumn fx:id="colunaId" prefWidth="148.0" text="Id" />
-                  <TableColumn fx:id="colunaNome" prefWidth="124.0" text="Nome" />
-                  <TableColumn fx:id="colunaIdade" prefWidth="137.0" text="Idade" />
-               </columns>
-            </TableView>
-            <Label layoutX="67.0" layoutY="85.0" prefHeight="26.0" prefWidth="81.0" text="Filtros">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label layoutX="27.0" layoutY="187.0" prefHeight="26.0" prefWidth="81.0" text="Nome:">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label layoutX="27.0" layoutY="124.0" prefHeight="26.0" prefWidth="48.0" text="Id:">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="campoId" layoutX="26.0" layoutY="156.0" />
-            <Button fx:id="botaoBuscar" defaultButton="true" layoutX="38.0" layoutY="329.0" mnemonicParsing="false" onAction="#buscarCliente" text="Buscar" />
-            <Button fx:id="botaoResetar" layoutX="108.0" layoutY="329.0" mnemonicParsing="false" onAction="#resetarTabela" text="Resetar" />
-            <Button fx:id="botaoVoltar" layoutX="41.0" layoutY="26.0" mnemonicParsing="false" onAction="#voltarTela" text="Voltar" />
-            <TextField fx:id="campoNome" layoutX="26.0" layoutY="223.0" />
-            <Label layoutX="25.0" layoutY="257.0" prefHeight="26.0" prefWidth="81.0" text="Idade:">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField fx:id="campoIdade" layoutX="26.0" layoutY="283.0" />
-         </children>
-      </AnchorPane>
+    <AnchorPane prefHeight="400.0" prefWidth="640.0" VBox.vgrow="ALWAYS">
+      <children>
+        <!-- Título -->
+        <Label alignment="CENTER" layoutX="245.0" layoutY="20.0" prefHeight="30.0" prefWidth="150.0" text="Lista de Clientes">
+          <font>
+            <Font name="System Bold" size="16.0" />
+          </font>
+        </Label>
+
+        <!-- Tabela -->
+        <TableView fx:id="tabelaClientes" layoutX="204.0" layoutY="80.0" prefHeight="280.0" prefWidth="410.0">
+          <columns>
+            <TableColumn fx:id="colunaId" prefWidth="71.0" text="Id" />
+            <TableColumn fx:id="colunaNome" prefWidth="179.0" text="Nome" />
+            <TableColumn fx:id="colunaIdade" prefWidth="159.0" text="Idade" />
+          </columns>
+        </TableView>
+
+        <!-- Filtros -->
+        <Label layoutX="60.0" layoutY="80.0" text="Filtros">
+          <font>
+            <Font name="System Bold" size="14.0" />
+          </font>
+        </Label>
+
+        <Label layoutX="30.0" layoutY="120.0" text="Id:">
+          <font>
+            <Font name="System Bold" size="13.0" />
+          </font>
+        </Label>
+        <TextField fx:id="campoId" layoutX="30.0" layoutY="145.0" prefWidth="140.0" />
+
+        <Label layoutX="30.0" layoutY="185.0" text="Nome:">
+          <font>
+            <Font name="System Bold" size="13.0" />
+          </font>
+        </Label>
+        <TextField fx:id="campoNome" layoutX="30.0" layoutY="210.0" prefWidth="140.0" />
+
+        <Label layoutX="30.0" layoutY="250.0" text="Idade:">
+          <font>
+            <Font name="System Bold" size="13.0" />
+          </font>
+        </Label>
+        <TextField fx:id="campoIdade" layoutX="30.0" layoutY="275.0" prefWidth="140.0" />
+
+        <!-- Botões de filtro -->
+        <Button fx:id="botaoBuscar" layoutX="30.0" layoutY="325.0" mnemonicParsing="false" onAction="#buscarCliente" prefWidth="65.0" style="-fx-background-color: black;" text="Buscar" textFill="#fcfcfc" />
+        <Button fx:id="botaoResetar" layoutX="105.0" layoutY="325.0" mnemonicParsing="false" onAction="#resetarTabela" prefWidth="65.0" style="-fx-background-color: black;" text="Resetar" textFill="WHITE" />
+
+        <!-- Botão Voltar -->
+        <Button fx:id="botaoVoltar" layoutX="30.0" layoutY="20.0" mnemonicParsing="false" onAction="#voltarTela" prefWidth="65.0" style="-fx-background-color: black;" text="Voltar" textFill="WHITE" />
+      </children>
+    </AnchorPane>
   </children>
 </VBox>

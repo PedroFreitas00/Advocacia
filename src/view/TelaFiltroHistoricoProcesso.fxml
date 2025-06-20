@@ -14,24 +14,49 @@
          <children>
             <Label alignment="CENTER" layoutX="180.0" layoutY="15.0" prefHeight="28.0" prefWidth="102.0" text="Filtro">
                <font>
-                  <Font size="16.0" />
+                  <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-            <Label layoutX="160.0" layoutY="43.0" prefHeight="28.0" prefWidth="124.0" text="Id:" />
-            <Label layoutX="160.0" layoutY="102.0" prefHeight="25.0" prefWidth="124.0" text="Nome do Advogado:" />
+
+            <Label layoutX="160.0" layoutY="43.0" prefHeight="28.0" prefWidth="124.0" text="Id:">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
             <TextField fx:id="campoId" layoutX="157.0" layoutY="71.0" />
+
+            <Label layoutX="160.0" layoutY="102.0" prefHeight="25.0" prefWidth="124.0" text="Nome do Advogado:">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
             <TextField fx:id="campoNomeAdvogado" layoutX="157.0" layoutY="127.0" />
-            <Label layoutX="157.0" layoutY="161.0" prefHeight="25.0" prefWidth="124.0" text="Nome do Cliente:" />
+
+            <Label layoutX="157.0" layoutY="161.0" prefHeight="25.0" prefWidth="124.0" text="Nome do Cliente:">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
             <TextField fx:id="campoNomeCliente" layoutX="157.0" layoutY="186.0" />
-            <Label layoutX="157.0" layoutY="219.0" prefHeight="25.0" prefWidth="124.0" text="Status do Processo:" />
-            <Label layoutX="157.0" layoutY="275.0" prefHeight="25.0" prefWidth="124.0" text="Data da Solicitação:" />
+
+            <Label layoutX="157.0" layoutY="219.0" prefHeight="25.0" prefWidth="124.0" text="Status do Processo:">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
             <TextField fx:id="campoStatus" layoutX="157.0" layoutY="244.0" />
+
+            <Label layoutX="157.0" layoutY="275.0" prefHeight="25.0" prefWidth="124.0" text="Data da Solicitação:">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
             <DatePicker fx:id="dataPickerDataSolicitacao" layoutX="157.0" layoutY="300.0" prefHeight="25.0" prefWidth="174.0" />
-            <Label layoutX="155.0" layoutY="333.0" prefHeight="25.0" prefWidth="134.0" text="Data do Encerramento:" />
+
+            <Label layoutX="155.0" layoutY="333.0" prefHeight="25.0" prefWidth="134.0" text="Data do Encerramento:">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
             <DatePicker fx:id="dataPickerDataEncerramento" layoutX="157.0" layoutY="358.0" />
-            <Button fx:id="botaoBuscar" defaultButton="true" layoutX="160.0" layoutY="400.0" mnemonicParsing="false" onAction="#buscarProcesso" text="Buscar" />
-            <Button fx:id="botaoLimpar" layoutX="250.0" layoutY="400.0" mnemonicParsing="false" onAction="#limparFiltro" text="Limpar" />
-            <Button fx:id="botaoFechar" layoutX="39.0" layoutY="31.0" mnemonicParsing="false" onAction="#fecharFiltro" text="Fechar" />
+
+            <Button fx:id="botaoBuscar" defaultButton="true" layoutX="160.0" layoutY="400.0" mnemonicParsing="false" onAction="#buscarProcesso" style="-fx-background-color: black; -fx-text-fill: white;" text="Buscar" />
+            <Button fx:id="botaoLimpar" layoutX="250.0" layoutY="400.0" mnemonicParsing="false" onAction="#limparFiltro" style="-fx-background-color: black; -fx-text-fill: white;" text="Limpar" />
+            <Button fx:id="botaoFechar" layoutX="39.0" layoutY="31.0" mnemonicParsing="false" onAction="#fecharFiltro" style="-fx-background-color: black; -fx-text-fill: white;" text="Fechar" />
          </children>
       </AnchorPane>
   </children>

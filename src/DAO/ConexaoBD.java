@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+// Cria e retorna uma conexão com o banco de dados PostgreSQL
 public class ConexaoBD {
     private static final String url = "jdbc:postgresql://localhost:5432/advocacia";
     private static final String usuario = "postgres";

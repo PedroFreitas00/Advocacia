@@ -1,11 +1,12 @@
 package model;
 
+// Classe para notificações relacionadas a processos e usuários
 public class Notificacao {
     private int id;
     private int processoId;
     private int usuarioId;
     private String mensagem;
-    private boolean visto;
+    private boolean visto; // Flag indicando se a notificação foi visualizada
 
     public Notificacao(int id, int processoId, int usuarioId, String mensagem, boolean visto){
         this.id = id;
@@ -18,41 +19,20 @@ public class Notificacao {
         return id;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public int getProcessoId() {
         return processoId;
-    }
-
-    public void setProcessoId(int processoId) {
-        this.processoId = processoId;
     }
 
     public int getUsuarioId() {
         return usuarioId;
     }
 
-    public void setUsuarioId(int usuarioId) {
-        this.usuarioId = usuarioId;
-    }
-
     public String getMensagem() {
         return mensagem;
-    }
-
-    public void setMensagem(String mensagem) {
-        this.mensagem = mensagem;
     }
 
     public boolean isVisto() {
         return visto;
     }
-
-    public void setVisto(boolean visto) {
-        this.visto = visto;
-    }
-
     
 }

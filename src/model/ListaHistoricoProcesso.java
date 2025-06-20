@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
+// Classe auxiliar para listar histórico de processos, usada em telas de consulta
 public class ListaHistoricoProcesso {
     private int id;
     private String nomeCliente;
@@ -64,7 +65,7 @@ public class ListaHistoricoProcesso {
 
     public LocalDate getDataSolicitacao() {
         return dataSolicitacao;
-    }
+    }  
 
     public void setDataSolicitacao(LocalDate dataSolicitacao) {
         this.dataSolicitacao = dataSolicitacao;
@@ -73,7 +74,7 @@ public class ListaHistoricoProcesso {
     public LocalDate getDataEncerramento() {
         return dataEncerramento;
     }
-
+    
     public void setDataEncerramento(LocalDate dataEncerramento) {
         this.dataEncerramento = dataEncerramento;
     }

@@ -11,31 +11,62 @@
 
 <VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaCadastroAdvogado">
   <children>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-         <children>
-            <Label layoutX="230.0" layoutY="19.0" prefHeight="27.0" prefWidth="181.0" text="Cadastro de Advogados">
-               <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
-            <Label layoutX="144.0" layoutY="54.0" prefHeight="27.0" prefWidth="81.0" text="Nome:" />
-            <Label layoutX="144.0" layoutY="267.0" prefHeight="27.0" prefWidth="93.0" text="Senha:" />
-            <Label layoutX="144.0" layoutY="129.0" prefHeight="27.0" prefWidth="81.0" text="Endereço:" />
-            <Label layoutX="346.0" layoutY="129.0" prefHeight="27.0" prefWidth="81.0" text="Telefone:" />
-            <Label layoutX="346.0" layoutY="199.0" prefHeight="27.0" prefWidth="116.0" text="Nome de Usuário:" />
-            <Label layoutX="346.0" layoutY="54.0" prefHeight="27.0" prefWidth="81.0" text="Idade:" />
-            <TextField fx:id="campoNomeAdvogado" layoutX="144.0" layoutY="91.0" prefHeight="25.0" prefWidth="136.0" />
-            <TextField fx:id="campoTelefone" layoutX="343.0" layoutY="164.0" prefHeight="25.0" prefWidth="136.0" />
-            <TextField fx:id="campoIdade" layoutX="343.0" layoutY="91.0" prefHeight="25.0" prefWidth="136.0" />
-            <TextField fx:id="campoEndereco" layoutX="144.0" layoutY="164.0" prefHeight="25.0" prefWidth="136.0" />
-            <TextField fx:id="campoNomeUsuario" layoutX="343.0" layoutY="235.0" prefHeight="25.0" prefWidth="136.0" />
-            <PasswordField fx:id="campoSenha" layoutX="144.0" layoutY="294.0" prefHeight="25.0" prefWidth="136.0" />
-            <Button fx:id="botaoCadastrar" defaultButton="true" layoutX="190.0" layoutY="344.0" mnemonicParsing="false" onAction="#cadastrarAdvogado" prefHeight="25.0" prefWidth="81.0" text="Cadastrar" />
-            <Button fx:id="limparCadastro" layoutX="356.0" layoutY="344.0" mnemonicParsing="false" onAction="#limparCadastroAdvogado" prefHeight="25.0" prefWidth="81.0" text="Limpar" />
-            <Button fx:id="botaoVoltar" layoutX="38.0" layoutY="20.0" mnemonicParsing="false" onAction="#voltarTela" prefHeight="25.0" prefWidth="81.0" text="Voltar" />
-            <Label layoutX="144.0" layoutY="200.0" prefHeight="25.0" prefWidth="100.0" text="Especialização:" />
-            <ComboBox fx:id="comboEspecializacao" layoutX="144.0" layoutY="235.0" prefHeight="25.0" prefWidth="166.0" promptText="Selecione uma Opção" />
-         </children>
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="400.0" prefWidth="640.0">
+
+      <Label alignment="CENTER" layoutX="230.0" layoutY="19.0" prefHeight="27.0" prefWidth="181.0" text="Cadastro de Advogados">
+        <font>
+          <Font name="System Bold" size="16.0" />
+        </font>
+      </Label>
+
+      <!-- Coluna Esquerda -->
+      <Label layoutX="140.0" layoutY="54.0" prefHeight="25.0" prefWidth="60.0" text="Nome:">
+        <font><Font name="System Bold" size="14.0" /></font>
+      </Label>
+      <TextField fx:id="campoNomeAdvogado" layoutX="140.0" layoutY="80.0" prefHeight="25.0" prefWidth="160.0" />
+
+      <Label layoutX="140.0" layoutY="120.0" prefHeight="25.0" prefWidth="81.0" text="Endereço:">
+        <font><Font name="System Bold" size="14.0" /></font>
+      </Label>
+      <TextField fx:id="campoEndereco" layoutX="140.0" layoutY="145.0" prefHeight="25.0" prefWidth="160.0" />
+
+      <Label layoutX="140.0" layoutY="185.0" prefHeight="25.0" prefWidth="100.0" text="Especialização:">
+        <font><Font name="System Bold" size="14.0" /></font>
+      </Label>
+      <ComboBox fx:id="comboEspecializacao" layoutX="140.0" layoutY="210.0" prefHeight="25.0" prefWidth="160.0" promptText="Selecione uma Opção" />
+
+      <Label layoutX="140.0" layoutY="250.0" prefHeight="25.0" prefWidth="60.0" text="Senha:">
+        <font><Font name="System Bold" size="14.0" /></font>
+      </Label>
+      <PasswordField fx:id="campoSenha" layoutX="140.0" layoutY="275.0" prefHeight="25.0" prefWidth="160.0" />
+
+      <!-- Coluna Direita -->
+      <Label layoutX="350.0" layoutY="54.0" prefHeight="25.0" prefWidth="60.0" text="Idade:">
+        <font><Font name="System Bold" size="14.0" /></font>
+      </Label>
+      <TextField fx:id="campoIdade" layoutX="350.0" layoutY="80.0" prefHeight="25.0" prefWidth="160.0" />
+
+      <Label layoutX="350.0" layoutY="120.0" prefHeight="25.0" prefWidth="70.0" text="Telefone:">
+        <font><Font name="System Bold" size="14.0" /></font>
+      </Label>
+      <TextField fx:id="campoTelefone" layoutX="350.0" layoutY="145.0" prefHeight="25.0" prefWidth="160.0" />
+
+      <Label layoutX="350.0" layoutY="185.0" prefHeight="25.0" prefWidth="132.0" text="Nome de Usuário:">
+        <font><Font name="System Bold" size="14.0" /></font>
+      </Label>
+      <TextField fx:id="campoNomeUsuario" layoutX="350.0" layoutY="210.0" prefHeight="25.0" prefWidth="160.0" />
+
+      <!-- Botões -->
+      <Button fx:id="botaoCadastrar" defaultButton="true" layoutX="190.0" layoutY="340.0" mnemonicParsing="false" onAction="#cadastrarAdvogado" prefHeight="30.0" prefWidth="90.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Cadastrar">
+        <font><Font size="14.0" /></font>
+      </Button>
+
+      <Button fx:id="limparCadastro" layoutX="350.0" layoutY="340.0" mnemonicParsing="false" onAction="#limparCadastroAdvogado" prefHeight="30.0" prefWidth="90.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Limpar">
+        <font><Font size="14.0" /></font>
+      </Button>
+
+      <Button fx:id="botaoVoltar" layoutX="40.0" layoutY="20.0" mnemonicParsing="false" onAction="#voltarTela" prefHeight="28.0" prefWidth="80.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Voltar" />
+
     </AnchorPane>
   </children>
 </VBox>

@@ -6,42 +6,67 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaAdministracao">
+<VBox prefHeight="400.0" prefWidth="640.0"
+      xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.TelaAdministracao">
+
   <children>
     <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-         <children>
-            <Label alignment="CENTER" layoutX="235.0" layoutY="14.0" prefHeight="30.0" prefWidth="170.0" text="Tela Administração">
-               <font>
-                  <Font name="Arial" size="18.0" />
-               </font>
-            </Label>
-            <Button fx:id="botaoCadastrarAdvogado" layoutX="235.0" layoutY="100.0" mnemonicParsing="false" onAction="#cadastrarAdvogado" prefHeight="30.0" prefWidth="180.0" text="Cadastrar Advogado">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <Button fx:id="botaoVerAdvogados" layoutX="235.0" layoutY="282.0" mnemonicParsing="false" onAction="#verListaAdvogados" prefHeight="30.0" prefWidth="180.0" text="Ver Advogados">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <Button fx:id="botaoVerHistoricoProcessos" layoutX="235.0" layoutY="221.0" mnemonicParsing="false" onAction="#verHistoricoProcessos" prefHeight="30.0" prefWidth="180.0" text="Histórico de Processos">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <Button fx:id="botaoVoltar" layoutX="51.0" layoutY="43.0" mnemonicParsing="false" onAction="#voltarTela" prefHeight="18.0" prefWidth="103.0" text="Voltar" />
-            <Button fx:id="botaoCadastrarAdministrador" layoutX="235.0" layoutY="162.0" mnemonicParsing="false" onAction="#cadastrarAdministrador" prefHeight="30.0" prefWidth="180.0" text="Cadastrar Administrador">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <Button fx:id="botaoVerClientes" layoutX="235.0" layoutY="336.0" mnemonicParsing="false" onAction="#verListaClientes" prefHeight="30.0" prefWidth="180.0" text="Ver Clientes">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-         </children>
+
+      <!-- Título centralizado -->
+      <Label layoutX="235.0" layoutY="14.0" prefWidth="170.0" prefHeight="30.0" text="Tela Administração" alignment="CENTER">
+        <font>
+          <Font name="Arial" size="18.0" />
+        </font>
+      </Label>
+
+      <!-- Botões alinhados verticalmente com espaçamento -->
+      <Button fx:id="botaoCadastrarAdvogado" layoutX="230.0" layoutY="80.0" prefWidth="180.0" prefHeight="35.0"
+              mnemonicParsing="false" onAction="#cadastrarAdvogado"
+              style="-fx-background-color: black; -fx-text-fill: white;" text="Cadastrar Advogado">
+        <font>
+          <Font size="14.0" />
+        </font>
+      </Button>
+
+      <Button fx:id="botaoCadastrarAdministrador" layoutX="230.0" layoutY="130.0" prefWidth="180.0" prefHeight="35.0"
+              mnemonicParsing="false" onAction="#cadastrarAdministrador"
+              style="-fx-background-color: black; -fx-text-fill: white;" text="Cadastrar Administrador">
+        <font>
+          <Font size="14.0" />
+        </font>
+      </Button>
+
+      <Button fx:id="botaoVerHistoricoProcessos" layoutX="230.0" layoutY="180.0" prefWidth="180.0" prefHeight="35.0"
+              mnemonicParsing="false" onAction="#verHistoricoProcessos"
+              style="-fx-background-color: black; -fx-text-fill: white;" text="Histórico de Processos">
+        <font>
+          <Font size="14.0" />
+        </font>
+      </Button>
+
+      <Button fx:id="botaoVerAdvogados" layoutX="230.0" layoutY="230.0" prefWidth="180.0" prefHeight="35.0"
+              mnemonicParsing="false" onAction="#verListaAdvogados"
+              style="-fx-background-color: black; -fx-text-fill: white;" text="Ver Advogados">
+        <font>
+          <Font size="14.0" />
+        </font>
+      </Button>
+
+      <Button fx:id="botaoVerClientes" layoutX="230.0" layoutY="280.0" prefWidth="180.0" prefHeight="35.0"
+              mnemonicParsing="false" onAction="#verListaClientes"
+              style="-fx-background-color: black; -fx-text-fill: white;" text="Ver Clientes">
+        <font>
+          <Font size="14.0" />
+        </font>
+      </Button>
+
+      <!-- Botão voltar no canto superior esquerdo -->
+      <Button fx:id="botaoVoltar" layoutX="40.0" layoutY="30.0" prefWidth="90.0" prefHeight="30.0"
+              mnemonicParsing="false" onAction="#voltarTela"
+              style="-fx-background-color: black; -fx-text-fill: white;" text="Voltar" />
+
     </AnchorPane>
   </children>
 </VBox>

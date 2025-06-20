@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
+// Classe auxiliar para listar processos de forma geral
 public class ListaProcesso {
     private int id;
     private String nomeClienteHistorico;
@@ -10,7 +11,6 @@ public class ListaProcesso {
     private String descricao;
     private LocalDate dataSolicitacao;
     private LocalDate dataEncerramento;
-    
     
 
     public ListaProcesso(int id, String nomeClienteHistorico, String nomeAdvogadoHistorico, String status,

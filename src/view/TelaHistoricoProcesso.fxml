@@ -5,32 +5,39 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <VBox prefHeight="450.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaHistoricoProcesso">
   <children>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="450.0" prefWidth="745.0" VBox.vgrow="ALWAYS">
-         <children>
-            <Label layoutX="307.0" layoutY="14.0" prefHeight="25.0" prefWidth="137.0" text="Lista de Processos">
-               <font>
-                  <Font size="16.0" />
-               </font>
+    <AnchorPane prefHeight="450.0" prefWidth="745.0" VBox.vgrow="ALWAYS">
+      <children>
+        <!-- Top Bar com botão Voltar, título e botão Filtro -->
+        <HBox layoutX="20.0" layoutY="10.0" prefWidth="705.0" spacing="10.0">
+          <children>
+            <Button fx:id="botaoVoltar" mnemonicParsing="false" onAction="#voltarTela" prefHeight="27.0" prefWidth="70.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Voltar" />
+            <Label alignment="CENTER" prefHeight="27.0" prefWidth="557.0" text="Lista de Processos">
+              <font>
+                <Font name="System Bold" size="16.0" />
+              </font>
             </Label>
-            <TableView fx:id="tabelaHistoricoProcesso" layoutX="27.0" layoutY="67.0" prefHeight="317.0" prefWidth="696.0">
-               <columns>
-                  <TableColumn fx:id="colunaId" prefWidth="52.0" text="Id" />
-                  <TableColumn fx:id="colunaNomeAdvogado" prefWidth="99.0" text="Advogado" />
-                  <TableColumn fx:id="colunaNomeCliente" prefWidth="112.0" text="Cliente" />
-                  <TableColumn fx:id="colunaDescricao" prefWidth="122.0" text="Descrição" />
-                  <TableColumn fx:id="colunaStatus" prefWidth="93.0" text="Status" />
-                  <TableColumn fx:id="colunaDataSolicitacao" prefWidth="109.0" text="Data Solic." />
-                  <TableColumn fx:id="colunaDataEncerramento" prefWidth="108.0" text="Data Encer." />
-               </columns>
-            </TableView>
-            <Button fx:id="botaoFiltro" layoutX="61.0" layoutY="396.0" mnemonicParsing="false" onAction="#abrirFiltro" prefHeight="25.0" prefWidth="58.0" text="Filtro" />
-            <Button fx:id="botaoVoltar" layoutX="27.0" layoutY="14.0" mnemonicParsing="false" onAction="#voltarTela" text="Voltar" />
-         </children>
+            <Button fx:id="botaoFiltro" mnemonicParsing="false" onAction="#abrirFiltro" prefHeight="27.0" prefWidth="60.0" style="-fx-background-color: black; -fx-text-fill: white;" text="Filtro" />
+          </children>
+        </HBox>
+
+        <TableView fx:id="tabelaHistoricoProcesso" layoutX="27.0" layoutY="50.0" prefHeight="370.0" prefWidth="696.0">
+          <columns>
+            <TableColumn fx:id="colunaId" prefWidth="52.0" text="Id" />
+            <TableColumn fx:id="colunaNomeAdvogado" prefWidth="99.0" text="Advogado" />
+            <TableColumn fx:id="colunaNomeCliente" prefWidth="112.0" text="Cliente" />
+            <TableColumn fx:id="colunaDescricao" prefWidth="122.0" text="Descrição" />
+            <TableColumn fx:id="colunaStatus" prefWidth="93.0" text="Status" />
+            <TableColumn fx:id="colunaDataSolicitacao" prefWidth="109.0" text="Data Solic." />
+            <TableColumn fx:id="colunaDataEncerramento" prefWidth="108.0" text="Data Encer." />
+          </columns>
+        </TableView>
+      </children>
     </AnchorPane>
   </children>
 </VBox>
