@@ -7,8 +7,6 @@ import java.sql.SQLException;
 
 import DAO.AdminDAO;
 import DAO.ConexaoBD;
-import Util.HashUtil;
-import Util.MensagemUtil;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -20,6 +18,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import model.Util.HashUtil;
+import model.Util.MensagemUtil;
 
 public class TelaLogin extends Application {
 
@@ -60,6 +60,7 @@ public class TelaLogin extends Application {
             javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/view/TelaCadastroCliente.fxml"));
             javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new javafx.scene.Scene(root));
+            stage.setResizable(false);
             stage.show();
 
         } catch (Exception e) {
@@ -140,6 +141,7 @@ public class TelaLogin extends Application {
                 if(root != null){
                     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                     stage.setScene(new Scene(root));
+                    stage.setResizable(false);
                     stage.show();
                 }
             } else {

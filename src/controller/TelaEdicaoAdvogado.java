@@ -6,8 +6,6 @@ import java.sql.SQLException;
 import DAO.AdvogadoDAO;
 import DAO.ConexaoBD;
 import DAO.UsuarioDAO;
-import Util.EspecializacaoFormatter;
-import Util.MensagemUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -24,6 +22,8 @@ import javafx.stage.Stage;
 import model.Advogado;
 import model.Usuario;
 import model.Enums.Especializacao;
+import model.Util.EspecializacaoFormatter;
+import model.Util.MensagemUtil;
 
 public class TelaEdicaoAdvogado {
 
@@ -236,6 +236,7 @@ public class TelaEdicaoAdvogado {
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();

@@ -1,4 +1,4 @@
-package Util;
+package model.Util;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;

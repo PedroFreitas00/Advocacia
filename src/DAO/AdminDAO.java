@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import Util.HashUtil;
+import model.Util.HashUtil;
 
 public class AdminDAO {
  

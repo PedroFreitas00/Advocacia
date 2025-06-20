@@ -1,6 +1,5 @@
 package controller;
 
-import Util.MensagemUtil;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
+import model.Util.MensagemUtil;
 
 
 public class TelaFuncionalidadeAdvogado {
@@ -46,6 +46,7 @@ public class TelaFuncionalidadeAdvogado {
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
@@ -55,22 +56,40 @@ public class TelaFuncionalidadeAdvogado {
 
     @FXML
     void verListaProcessos(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TelaListaProcessoAceito.fxml"));
+            Parent root = loader.load();
 
+            TelaListaProcessoAceito controller = loader.getController();
+            if(controller != null){
+                controller.setDadosAdvogadoLogado(this.idUsuarioLogado, this.nomeUsuarioLogado);
+            }
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setResizable(false);
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            MensagemUtil.exibirErro("Não foi possível carregar a lista de processos aceitos.");
+        }
+        
     }
 
     @FXML
     void verPedidoProcessos(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TelaListaProcessoAdvogado.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TelaListaSolicitacaoProcesso.fxml"));
             Parent root = loader.load();
             
-            TelaListaProcessoAdvogado controller = loader.getController();
+            TelaListaSolicitacaoProcesso controller = loader.getController();
             if (controller != null) {
                 controller.setDadosAdvogadoLogado(this.idUsuarioLogado, this.nomeUsuarioLogado);
             }
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
@@ -84,6 +103,7 @@ public class TelaFuncionalidadeAdvogado {
             Parent root = FXMLLoader.load(getClass().getResource("/view/TelaLogin.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();

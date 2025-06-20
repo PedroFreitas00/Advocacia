@@ -10,9 +10,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaListaProcessoAdvogado">
+<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TelaListaSolicitacaoProcesso">
   <children>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefWidth="672.0" VBox.vgrow="ALWAYS">
+    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
            <children>
              <Label alignment="CENTER" layoutX="220.0" layoutY="14.0" prefHeight="26.0" prefWidth="200.0" text="Solicitações de Processos">
                  <font>
@@ -20,13 +20,12 @@
                  </font>
              </Label>
              
-             <TableView fx:id="tabelaPedidosProcessos" layoutX="150.0" layoutY="65.0" prefHeight="270.0" prefWidth="480.0">
+             <TableView fx:id="tabelaPedidosProcessos" layoutX="178.0" layoutY="65.0" prefHeight="270.0" prefWidth="439.0">
                <columns>
-                 <TableColumn fx:id="colunaIdProcesso" prefWidth="58.0" text="ID" />
-                 <TableColumn fx:id="colunaNomeCliente" prefWidth="108.0" text="Cliente" />
-                 <TableColumn fx:id="colunaStatus" prefWidth="94.0" text="Status" />
-                 <TableColumn fx:id="colunaDescricao" prefWidth="123.0" text="Descrição" />
-                 <TableColumn fx:id="colunaDataSolicitacao" prefWidth="96.0" text="Data Solic." />
+                 <TableColumn fx:id="colunaIdProcesso" prefWidth="63.0" text="ID" />
+                 <TableColumn fx:id="colunaNomeCliente" prefWidth="129.0" text="Cliente" />
+                 <TableColumn fx:id="colunaDescricao" prefWidth="125.0" text="Descrição" />
+                 <TableColumn fx:id="colunaDataSolicitacao" prefWidth="121.0" text="Data Solic." />
                </columns>
              </TableView>
              
@@ -44,7 +43,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <Label layoutX="14.0" layoutY="162.0" prefHeight="20.0" prefWidth="85.0" text="Status:">
+            <Label layoutX="14.0" layoutY="162.0" prefHeight="20.0" prefWidth="85.0" text="Nome:">
                <font>
                   <Font size="14.0" />
                </font>
@@ -54,9 +53,9 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="campoId" layoutX="14.0" layoutY="124.0" prefHeight="25.0" prefWidth="104.0" />
-            <TextField fx:id="campoStatus" layoutX="14.0" layoutY="188.0" prefHeight="25.0" prefWidth="104.0" />
-            <DatePicker fx:id="dataPickerSolicitacao" layoutX="14.0" layoutY="253.0" prefHeight="25.0" prefWidth="121.0" />
+            <TextField fx:id="campoId" layoutX="14.0" layoutY="124.0" prefHeight="25.0" prefWidth="128.0" />
+            <TextField fx:id="campoNome" layoutX="14.0" layoutY="188.0" prefHeight="25.0" prefWidth="128.0" />
+            <DatePicker fx:id="dataPickerSolicitacao" layoutX="14.0" layoutY="253.0" prefHeight="25.0" prefWidth="128.0" />
             <Button fx:id="botaoBuscar" layoutX="14.0" layoutY="298.0" mnemonicParsing="false" onAction="#buscarProcesso" prefHeight="25.0" prefWidth="55.0" text="Buscar" />
             <Button fx:id="botaoLimpar" layoutX="87.0" layoutY="298.0" mnemonicParsing="false" onAction="#limparFiltro" prefHeight="25.0" prefWidth="55.0" text="Limpar" />
            </children>

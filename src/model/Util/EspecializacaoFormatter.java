@@ -1,4 +1,4 @@
-package Util;
+package model.Util;
 
 
 import model.Enums.Especializacao;

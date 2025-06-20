@@ -6,7 +6,6 @@ import java.time.LocalDate;
 
 import DAO.ConexaoBD;
 import DAO.ProcessoDAO;
-import Util.MensagemUtil;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,6 +16,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 import model.Processo;
+import model.Enums.Status;
+import model.Util.MensagemUtil;
 
 public class TelaSolicitacaoProcesso {
 
@@ -59,7 +60,7 @@ public class TelaSolicitacaoProcesso {
 
             ProcessoDAO processoDAO = new ProcessoDAO(conn);
 
-            Processo novoProcesso = new Processo(idClienteLogado, null, nomeClienteLogado, null, "solicitado", descricao, LocalDate.now(), null);
+            Processo novoProcesso = new Processo(idClienteLogado, null, nomeClienteLogado, null, Status.Solicitado, descricao, LocalDate.now(), null);
             
             int processoId = processoDAO.inserirProcesso(novoProcesso);
 
@@ -106,6 +107,7 @@ public class TelaSolicitacaoProcesso {
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();

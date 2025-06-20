@@ -6,8 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import Util.HashUtil;
 import model.Usuario;
+import model.Util.HashUtil;
 
 public class UsuarioDAO {
 

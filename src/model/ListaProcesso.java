@@ -24,6 +24,14 @@ public class ListaProcesso {
         this.dataEncerramento = dataEncerramento;
     }
 
+    public String getNomeAdvogadoHistorico() {
+        return nomeAdvogadoHistorico;
+    }
+
+    public LocalDate getDataEncerramento() {
+        return dataEncerramento;
+    }
+
     public int getId() {
         return id;
     }

@@ -6,7 +6,6 @@ import java.sql.SQLException;
 import DAO.AdvogadoDAO;
 import DAO.ConexaoBD;
 import DAO.UsuarioDAO;
-import Util.MensagemUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -19,6 +18,7 @@ import model.Advogado;
 
 import model.Usuario;
 import model.Enums.Especializacao;
+import model.Util.MensagemUtil;
 
 public class TelaCadastroAdvogado {
 
@@ -210,11 +210,10 @@ public class TelaCadastroAdvogado {
     @FXML
     void voltarTela(ActionEvent event) {
         try {
-            javafx.scene.Parent root = javafx.fxml.FXMLLoader
-                    .load(getClass().getResource("/view/TelaAdministracao.fxml"));
-            javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene()
-                    .getWindow();
+            javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/view/TelaAdministracao.fxml"));
+            javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new javafx.scene.Scene(root));
+            stage.setResizable(false);
         } catch (Exception e) {
             e.printStackTrace();
         }

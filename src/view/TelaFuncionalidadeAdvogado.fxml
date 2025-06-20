@@ -15,8 +15,8 @@
                   <Font size="16.0" />
                </font>
             </Label>
-            <Button fx:id="botaoPedidoProcessos" layoutX="238.0" layoutY="106.0" mnemonicParsing="false" onAction="#verPedidoProcessos" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Pedido de Processos" textFill="WHITE" />
-            <Button fx:id="botaoListaProcessos" layoutX="238.0" layoutY="163.0" mnemonicParsing="false" onAction="#verListaProcessos" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Lista de Processos Pendentes" textFill="WHITE" />
+            <Button fx:id="botaoPedidoProcessos" layoutX="238.0" layoutY="106.0" mnemonicParsing="false" onAction="#verPedidoProcessos" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Lista Solicitação de Processos" textFill="WHITE" />
+            <Button fx:id="botaoListaProcessos" layoutX="238.0" layoutY="163.0" mnemonicParsing="false" onAction="#verListaProcessos" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Lista de Processos Aceitos" textFill="WHITE" />
             <Button fx:id="botaoEditarCadastro" layoutX="238.0" layoutY="222.0" mnemonicParsing="false" onAction="#editarCadastro" prefHeight="31.0" prefWidth="174.0" style="-fx-background-color: black;" text="Editar Cadastro" textFill="WHITE" />
             <Button fx:id="botaoVoltar" layoutX="54.0" layoutY="37.0" mnemonicParsing="false" onAction="#voltarTela" prefHeight="25.0" prefWidth="61.0" style="-fx-background-color: black;" text="Voltar" textFill="WHITE" />
          </children>

@@ -6,7 +6,6 @@ import java.util.List;
 
 import DAO.ClienteDAO;
 import DAO.ConexaoBD;
-import Util.MensagemUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -22,6 +21,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import model.ListaCliente;
+import model.Util.MensagemUtil;
 
 public class TelaListaCliente {
 
@@ -150,6 +150,7 @@ public class TelaListaCliente {
             Parent root = FXMLLoader.load(getClass().getResource("/view/TelaAdministracao.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();

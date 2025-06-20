@@ -7,7 +7,6 @@ import java.util.List;
 
 import DAO.ConexaoBD;
 import DAO.ProcessoDAO;
-import Util.MensagemUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -25,8 +24,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import model.ListaProcessoAdvogado;
 import model.Processo;
+import model.Enums.Status;
+import model.Util.MensagemUtil;
 
-public class TelaListaProcessoAdvogado {
+public class TelaListaSolicitacaoProcesso {
 
     @FXML
     private Button botaoAceitar;
@@ -62,9 +63,6 @@ public class TelaListaProcessoAdvogado {
     private TableColumn<ListaProcessoAdvogado, String> colunaNomeCliente;
 
     @FXML
-    private TableColumn<ListaProcessoAdvogado, String> colunaStatus;
-
-    @FXML
     private DatePicker dataPickerSolicitacao;
 
     @FXML
@@ -84,7 +82,6 @@ public class TelaListaProcessoAdvogado {
     public void initialize() {
         colunaIdProcesso.setCellValueFactory(new PropertyValueFactory<>("id"));
         colunaNomeCliente.setCellValueFactory(new PropertyValueFactory<>("nomeClienteHistorico"));
-        colunaStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colunaDescricao.setCellValueFactory(new PropertyValueFactory<>("descricao"));
         colunaDataSolicitacao.setCellValueFactory(new PropertyValueFactory<>("dataSolicitacao"));
 
@@ -161,14 +158,12 @@ public class TelaListaProcessoAdvogado {
             return;
         }
 
-        if (!processoSelecionado.getStatus().equals("solicitado")
-                && !processoSelecionado.getStatus().equals("em analise")) {
+        if (!processoSelecionado.getStatus().equals(Status.Solicitado.name())) {
             MensagemUtil.exibirAviso("Somente processos com status 'solicitado' ou 'em analise' podem ser aceitos.");
             return;
         }
 
         Connection conn = null;
-
             try {
                 conn = ConexaoBD.conectar();
                 if (conn == null) {
@@ -181,7 +176,7 @@ public class TelaListaProcessoAdvogado {
                 Processo processoAtualizar = processoDAO.buscarProcessoPorId(processoSelecionado.getId());
 
                 if (processoAtualizar != null) {
-                    processoAtualizar.setStatus("aceito");
+                    processoAtualizar.setStatus(Status.Pendente);
                     processoAtualizar.setAdvogadoId(idAdvogadoLogado);
                     processoAtualizar.setNomeAdvogadoHistorico(nomeAdvogadoLogado);
 
@@ -223,7 +218,7 @@ public class TelaListaProcessoAdvogado {
             return;
         }
 
-        if(!processoSelecionado.getStatus().equals("solicitado") && !processoSelecionado.getStatus().equals("em analise")){
+        if(!processoSelecionado.getStatus().equals(Status.Solicitado.name())){
             MensagemUtil.exibirAviso("Somente processos ativos podem ser negados/cancelados.");
             return;
         }
@@ -277,6 +272,7 @@ public class TelaListaProcessoAdvogado {
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();

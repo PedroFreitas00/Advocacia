@@ -6,8 +6,6 @@ import java.util.List;
 
 import DAO.AdvogadoDAO;
 import DAO.ConexaoBD;
-import Util.EspecializacaoFormatter;
-import Util.MensagemUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -20,6 +18,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import model.ListaAdvogado;
 import model.Enums.Especializacao;
+import model.Util.EspecializacaoFormatter;
+import model.Util.MensagemUtil;
 
 public class TelaListaAdvogado {
 
@@ -138,6 +138,7 @@ public class TelaListaAdvogado {
             javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/view/TelaAdministracao.fxml"));
             javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new javafx.scene.Scene(root));
+            stage.setResizable(false);
         } catch (Exception e) {
             e.printStackTrace();
         }

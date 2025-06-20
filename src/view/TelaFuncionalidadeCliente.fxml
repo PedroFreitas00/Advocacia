@@ -18,7 +18,7 @@
             <Button fx:id="botaoVoltar" layoutX="59.0" layoutY="32.0" mnemonicParsing="false" onAction="#voltarLoginCliente" prefHeight="27.0" prefWidth="73.0" text="Voltar" />
             <Button fx:id="botaoSolicitarProcesso" layoutX="168.0" layoutY="119.0" mnemonicParsing="false" onAction="#solicitarProcesso" prefHeight="27.0" prefWidth="115.0" text="Solicitar Processo" />
             <Button fx:id="botaoEncerrarProcesso" layoutX="332.0" layoutY="187.0" mnemonicParsing="false" onAction="#encerrarProcesso" prefHeight="27.0" prefWidth="125.0" text="Encerrar Processo" />
-            <Button fx:id="botaoVizualizarProcesso" layoutX="168.0" layoutY="187.0" mnemonicParsing="false" onAction="#vizualizarProcesso" prefHeight="27.0" prefWidth="125.0" text="Vizualizar Processo" />
+            <Button fx:id="botaoVisualizarProcesso" layoutX="168.0" layoutY="187.0" mnemonicParsing="false" onAction="#visualizarProcesso" prefHeight="27.0" prefWidth="125.0" text="Visualizar Processo" />
             <Button fx:id="botaoEditarCadastro" layoutX="332.0" layoutY="119.0" mnemonicParsing="false" onAction="#editarCadastro" prefHeight="27.0" prefWidth="125.0" text="Editar Cadastro" />
          </children>
     </AnchorPane>

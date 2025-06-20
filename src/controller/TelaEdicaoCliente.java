@@ -5,7 +5,6 @@ import java.sql.SQLException;
 
 import DAO.ConexaoBD;
 import DAO.UsuarioDAO;
-import Util.MensagemUtil;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,6 +16,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import model.Usuario;
+import model.Util.MensagemUtil;
 
 public class TelaEdicaoCliente {
 
@@ -195,6 +195,7 @@ public class TelaEdicaoCliente {
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setResizable(false);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();

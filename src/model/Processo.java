@@ -2,19 +2,21 @@ package model;
 
 import java.time.LocalDate;
 
+import model.Enums.Status;
+
 public class Processo {
     private int id;
     private Integer clienteId;
     private Integer advogadoId;
     private String nomeClienteHistorico;
     private String nomeAdvogadoHistorico;
-    private String status;
+    private Status status;
     private String descricao;
     private LocalDate dataSolicitacao;
     private LocalDate dataEncerramento;
     
     public Processo(Integer clienteId, Integer advogadoId, String nomeClienteHistorico, String nomeAdvogadoHistorico,
-            String status, String descricao, LocalDate dataSolicitacao, LocalDate dataEncerramento) {
+        Status status, String descricao, LocalDate dataSolicitacao, LocalDate dataEncerramento) {
         this.clienteId = clienteId;
         this.advogadoId = advogadoId;
         this.nomeClienteHistorico = nomeClienteHistorico;
@@ -26,7 +28,7 @@ public class Processo {
     }
 
     public Processo(int id, Integer clienteId, Integer advogadoId, String nomeClienteHistorico,
-            String nomeAdvogadoHistorico, String status, String descricao, LocalDate dataSolicitacao,
+            String nomeAdvogadoHistorico, Status status, String descricao, LocalDate dataSolicitacao,
             LocalDate dataEncerramento) {
         this.id = id;
         this.clienteId = clienteId;
@@ -79,11 +81,11 @@ public class Processo {
         this.nomeAdvogadoHistorico = nomeAdvogadoHistorico;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 

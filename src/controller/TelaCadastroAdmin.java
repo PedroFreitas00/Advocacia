@@ -5,10 +5,10 @@ import java.sql.SQLException;
 
 import DAO.ConexaoBD;
 import DAO.UsuarioDAO;
-import Util.MensagemUtil;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import model.Usuario;
+import model.Util.MensagemUtil;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -128,11 +128,10 @@ public class TelaCadastroAdmin {
     @FXML
     void voltarTela(ActionEvent event) {
         try {
-            javafx.scene.Parent root = javafx.fxml.FXMLLoader
-                    .load(getClass().getResource("/view/TelaAdministracao.fxml"));
-            javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene()
-                    .getWindow();
+            javafx.scene.Parent root = javafx.fxml.FXMLLoader.load(getClass().getResource("/view/TelaAdministracao.fxml"));
+            javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new javafx.scene.Scene(root));
+            stage.setResizable(false);
         } catch (Exception e) {
             e.printStackTrace();
         }
