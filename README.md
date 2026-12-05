@@ -57,4 +57,4 @@ O script cria: O banco de dados advocacia, as tabelas necessárias e um usuário
 
 👨‍💻 Autor  
 Pedro Henrique – [@PedroFreitas00](https://github.com/PedroFreitas00)
-🔗 [LinkedIn](https://www.linkedin.com/in/pedro-henrique-paranhos-freitas-4342a2301)
+🔗 [LinkedIn](https://www.linkedin.com/in/ph-paranhos-freitas)
